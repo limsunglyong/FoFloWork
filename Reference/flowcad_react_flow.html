@@ -1,0 +1,1445 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowCAD Studio — React Flow 인터랙티브 앱</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'theme-charcoal': '#2C3531',
+        'theme-teal': '#116466',
+        'theme-sand': '#D9B08C',
+        'theme-peach': '#FFCB9A',
+        'theme-ice': '#D1E8E2',
+        'swatch-crimson': '#B91C1C',
+        'swatch-indigo': '#4338CA',
+        'swatch-emerald': '#047857',
+        'swatch-amber': '#B45309',
+        'swatch-teal': '#0F766E',
+        'swatch-slate': '#334155',
+        'grid-minor': '#EAE6DF',
+        'grid-major': '#D6D0C6',
+        'ruler-surface': '#F4F1EA',
+        'ruler-ink': '#57605C',
+        'border-subtle': '#E2DFD9',
+        'border-strong': '#C9C4BA',
+        'light-primary': '#116466',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#004B4C',
+        'light-on-primary-container': '#D1E8E2',
+        'light-secondary': '#78583A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFCB9A',
+        'light-on-secondary-container': '#2C1601',
+        'light-tertiary': '#2C3531',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D1E8E2',
+        'light-on-tertiary-container': '#151D1A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#2C3531',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2EC',
+        'light-surface-container': '#EFECE4',
+        'light-surface-container-high': '#E8E4DC',
+        'light-surface-container-highest': '#DFDBD2',
+        'light-on-surface': '#2C3531',
+        'light-surface-variant': '#D1E8E2',
+        'light-on-surface-variant': '#404944',
+        'light-outline': '#6C7575',
+        'light-outline-variant': '#C9C4BA',
+        'light-inverse-surface': '#2C3531',
+        'light-inverse-on-surface': '#D1E8E2',
+        'light-inverse-primary': '#8CD3D4',
+        'dark-primary': '#8CD3D4',
+        'dark-on-primary': '#003738',
+        'dark-primary-container': '#116466',
+        'dark-on-primary-container': '#D1E8E2',
+        'dark-secondary': '#D9B08C',
+        'dark-on-secondary': '#2C1601',
+        'dark-secondary-container': '#604327',
+        'dark-on-secondary-container': '#FFCB9A',
+        'dark-tertiary': '#FFCB9A',
+        'dark-on-tertiary': '#482905',
+        'dark-tertiary-container': '#78522B',
+        'dark-on-tertiary-container': '#FFDCBE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0D1512',
+        'dark-on-background': '#D1E8E2',
+        'dark-surface': '#0D1512',
+        'dark-surface-dim': '#0D1512',
+        'dark-surface-bright': '#2C3531',
+        'dark-surface-container-lowest': '#151D1A',
+        'dark-surface-container-low': '#1E2723',
+        'dark-surface-container': '#242E2A',
+        'dark-surface-container-high': '#2C3531',
+        'dark-surface-container-highest': '#36413C',
+        'dark-on-surface': '#D1E8E2',
+        'dark-surface-variant': '#2C3531',
+        'dark-on-surface-variant': '#A8C0BA',
+        'dark-outline': '#899393',
+        'dark-outline-variant': '#3A4944',
+        'dark-inverse-surface': '#D1E8E2',
+        'dark-inverse-on-surface': '#2C3531',
+        'dark-inverse-primary': '#116466',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'panel-pad': '12px',
+        'toolbar-h': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'body': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'label': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-xs': ['10px', { lineHeight: '12px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link href="https://unpkg.com/reactflow@11.11.4/dist/style.css" rel="stylesheet">
+  <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/reactflow@11.11.4/dist/umd/index.js"></script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    /* Calm Ivory & Pastel Selectable Canvas Background Textures */
+    .tex-grid {
+      background-color: #FAF8F5;
+      background-image:
+        linear-gradient(to right, #DDD7CC 1px, transparent 1px),
+        linear-gradient(to bottom, #DDD7CC 1px, transparent 1px),
+        linear-gradient(to right, #ECE8E0 1px, transparent 1px),
+        linear-gradient(to bottom, #ECE8E0 1px, transparent 1px);
+      background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+    }
+    .tex-paper {
+      background-color: #F8F4EC;
+      background-image:
+        radial-gradient(rgba(120, 108, 92, 0.14) 0.75px, transparent 0.75px),
+        radial-gradient(rgba(160, 148, 132, 0.10) 0.6px, transparent 0.6px),
+        linear-gradient(to right, rgba(160, 148, 132, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(160, 148, 132, 0.14) 1px, transparent 1px);
+      background-size: 8px 8px, 13px 13px, 100px 100px, 100px 100px;
+      background-position: 0 0, 4px 4px, 0 0, 0 0;
+    }
+    .tex-linen {
+      background-color: #F3F1EC;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(17, 100, 102, 0.045) 0px, rgba(17, 100, 102, 0.045) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(17, 100, 102, 0.045) 0px, rgba(17, 100, 102, 0.045) 1px, transparent 1px, transparent 4px),
+        linear-gradient(to right, rgba(120, 128, 124, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(120, 128, 124, 0.14) 1px, transparent 1px);
+      background-size: 4px 4px, 4px 4px, 100px 100px, 100px 100px;
+    }
+    .tex-matte {
+      background-color: #EDE9E0;
+      background-image:
+        radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.72) 0%, rgba(232, 227, 218, 0.45) 55%, rgba(212, 206, 196, 0.55) 100%),
+        radial-gradient(rgba(60, 56, 52, 0.08) 0.75px, transparent 0.75px);
+      background-size: 100% 100%, 6px 6px;
+    }
+    .cad-node-shadow {
+      box-shadow: 0 3px 10px rgba(44, 53, 49, 0.08);
+    }
+    .react-flow__handle {
+      width: 9px;
+      height: 9px;
+      border: 2px solid #FFFFFF;
+      background: #116466;
+    }
+    .react-flow__minimap {
+      background-color: #FFFFFF !important;
+      border: 1px solid #C9C4BA;
+      border-radius: 6px;
+    }
+    .react-flow__attribution {
+      display: none;
+    }
+    /* Luminous Top Bar inspired by reference palette & light flares */
+    .topbar-luminous {
+      position: relative;
+      background:
+        radial-gradient(ellipse 420px 70px at 74% 35%, rgba(209, 232, 226, 0.22) 0%, rgba(17, 100, 102, 0.12) 48%, transparent 75%),
+        radial-gradient(circle 180px at 88% 15%, rgba(255, 203, 154, 0.24) 0%, transparent 65%),
+        linear-gradient(108deg, #1A2320 0%, #2C3531 32%, #116466 76%, #1B4E4F 100%);
+      overflow: hidden;
+    }
+    .topbar-luminous::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        118deg,
+        transparent 38%,
+        rgba(209, 232, 226, 0.09) 46%,
+        rgba(255, 203, 154, 0.12) 50%,
+        rgba(209, 232, 226, 0.07) 54%,
+        transparent 62%
+      );
+    }
+    .topbar-luminous::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        transparent 4%,
+        rgba(209, 232, 226, 0.45) 28%,
+        rgba(255, 203, 154, 0.85) 66%,
+        rgba(209, 232, 226, 0.9) 82%,
+        transparent 97%
+      );
+      box-shadow: 0 0 8px rgba(209, 232, 226, 0.45);
+    }
+    /* Brushed Metallic Secondary -> Secondary Container Gradient */
+    .btn-metallic-secondary {
+      background: linear-gradient(
+        145deg,
+        #FFE4C7 0%,
+        #FFCB9A 28%,
+        #D9B08C 68%,
+        #A87E58 100%
+      );
+      color: #2C1601;
+      border: 1px solid rgba(255, 236, 214, 0.65);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.62),
+        inset 0 -1px 0 rgba(120, 88, 58, 0.4),
+        0 2px 6px rgba(13, 21, 18, 0.32);
+      transition: filter 160ms ease, box-shadow 160ms ease;
+    }
+    .btn-metallic-secondary:hover {
+      background: linear-gradient(
+        145deg,
+        #FFEDD8 0%,
+        #FFD5AC 28%,
+        #E2BC9A 70%,
+        #B98D64 100%
+      );
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.78),
+        inset 0 -1px 0 rgba(120, 88, 58, 0.42),
+        0 2px 10px rgba(255, 203, 154, 0.34);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+  <div id="root" class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen"></div>
+
+  <script>
+    (function () {
+      const e = React.createElement;
+      const { useState, useCallback, useMemo } = React;
+      const RF = window.ReactFlow;
+      const {
+        ReactFlow,
+        ReactFlowProvider,
+        Background,
+        MiniMap,
+        Handle,
+        Position,
+        MarkerType,
+        useNodesState,
+        useEdgesState,
+        addEdge
+      } = RF;
+
+      // Original engineering flowchart block colors preserved
+      const SWATCHES = {
+        crimson: { name: '크림슨',   hex: '#B91C1C', bg: '#FFF5F5', border: '#B91C1C', text: '#690005' },
+        indigo:  { name: '인디고',   hex: '#4338CA', bg: '#FFFFFF', border: '#4338CA', text: '#1A1C1C' },
+        emerald: { name: '에메랄드', hex: '#047857', bg: '#FFFFFF', border: '#047857', text: '#1A1C1C' },
+        amber:   { name: '앰버',     hex: '#B45309', bg: '#FFFFFF', border: '#B45309', text: '#1A1C1C' },
+        teal:    { name: '틸',       hex: '#0F766E', bg: '#FFFFFF', border: '#0F766E', text: '#1A1C1C' },
+        slate:   { name: '슬레이트', hex: '#334155', bg: '#FFFFFF', border: '#334155', text: '#1A1C1C' }
+      };
+
+      const TEXTURES = [
+        { id: 'grid',  label: '기본 격자', sub: 'Ivory Grid',   cls: 'tex-grid' },
+        { id: 'paper', label: '종이 질감', sub: 'Cotton Paper', cls: 'tex-paper' },
+        { id: 'linen', label: '천 질감',   sub: 'Linen Weave',  cls: 'tex-linen' },
+        { id: 'matte', label: '매트 보드', sub: 'Matte Board',  cls: 'tex-matte' }
+      ];
+
+      function FlowCADNode({ data, selected }) {
+        const sw = SWATCHES[data.color || 'indigo'] || SWATCHES.indigo;
+        const kind = data.kind || 'process';
+        const isTerminal = kind === 'terminal';
+        const isDecision = kind === 'decision';
+        const isTrigger = kind === 'trigger';
+        const isIO = kind === 'io';
+        const isDatabase = kind === 'database';
+        const isWait = kind === 'wait';
+        const isApi = kind === 'api';
+        const isSubflow = kind === 'subflow';
+        const isParentflow = kind === 'parentflow';
+
+        const handles = [
+          e(Handle, { key: 't', type: 'target', position: Position.Top }),
+          e(Handle, { key: 'b', type: 'source', position: Position.Bottom }),
+          e(Handle, { key: 'l', type: 'target', position: Position.Left, id: 'left' }),
+          e(Handle, { key: 'r', type: 'source', position: Position.Right, id: 'right' })
+        ];
+
+        const selectionBox = selected && e('div', {
+          className: 'absolute -inset-1.5 border border-dashed border-light-primary pointer-events-none'
+        },
+          e('span', { className: 'absolute -top-6 right-0 px-1.5 py-0.5 rounded-xs bg-light-surface-container-lowest border border-light-primary text-light-primary font-mono text-mono-xs whitespace-nowrap' }, 'SELECTED')
+        );
+
+        if (isDecision) {
+          return e('div', { className: 'relative w-[200px] h-[100px] flex items-center justify-center' },
+            handles,
+            selectionBox,
+            e('svg', { width: 200, height: 100, viewBox: '0 0 200 100', className: 'w-full h-full drop-shadow-sm' },
+              e('polygon', { points: '100,2 198,50 100,98 2,50', fill: sw.bg, stroke: sw.border, strokeWidth: 2 })
+            ),
+            e('div', { className: 'absolute inset-0 flex flex-col items-center justify-center text-center px-6 pointer-events-none' },
+              e('span', { className: 'font-body text-title-md', style: { color: sw.text } }, data.label),
+              data.subtitle && e('span', { className: 'font-mono text-mono-xs text-light-on-surface-variant' }, data.subtitle)
+            )
+          );
+        }
+
+        if (isTrigger) {
+          return e('div', { className: 'relative w-[200px] h-[72px] flex items-center' },
+            handles,
+            selectionBox,
+            e('svg', { width: 200, height: 72, viewBox: '0 0 200 72', className: 'w-full h-full drop-shadow-sm' },
+              e('path', {
+                d: 'M 24,2 L 180,2 L 198,36 L 180,70 L 24,70 A 22,34 0 0,1 24,2 Z',
+                fill: sw.bg, stroke: sw.border, strokeWidth: 2, strokeLinejoin: 'round'
+              })
+            ),
+            e('div', { className: 'absolute inset-0 flex flex-col justify-center pl-4 pr-6 pointer-events-none' },
+              e('div', { className: 'flex items-center justify-between gap-1' },
+                e('div', { className: 'flex items-center gap-1 min-w-0' },
+                  e('span', { className: 'material-symbols-outlined text-[15px] shrink-0', style: { color: sw.border } }, 'bolt'),
+                  e('span', { className: 'font-body text-title-md truncate', style: { color: sw.text } }, data.label)
+                ),
+                e('span', { className: 'font-mono text-mono-xs shrink-0', style: { color: sw.border } }, data.badge || 'EVENT')
+              ),
+              data.subtitle && e('span', { className: 'font-body text-body-sm text-light-on-surface-variant truncate pl-4' }, data.subtitle)
+            )
+          );
+        }
+
+        if (isIO) {
+          return e('div', { className: 'relative w-[204px] h-[70px] flex items-center justify-center' },
+            handles,
+            selectionBox,
+            e('svg', { width: 204, height: 70, viewBox: '0 0 204 70', className: 'w-full h-full drop-shadow-sm' },
+              e('polygon', { points: '22,2 202,2 182,68 2,68', fill: sw.bg, stroke: sw.border, strokeWidth: 2, strokeLinejoin: 'round' })
+            ),
+            e('div', { className: 'absolute inset-0 flex flex-col justify-center px-7 pointer-events-none' },
+              e('div', { className: 'flex items-center justify-between gap-1' },
+                e('span', { className: 'font-body text-title-md truncate', style: { color: sw.text } }, data.label),
+                e('span', { className: 'font-mono text-mono-xs shrink-0', style: { color: sw.border } }, data.badge || 'I/O')
+              ),
+              data.subtitle && e('span', { className: 'font-body text-body-sm text-light-on-surface-variant truncate' }, data.subtitle)
+            )
+          );
+        }
+
+        if (isDatabase) {
+          return e('div', { className: 'relative w-[200px] h-[78px] flex items-center' },
+            handles,
+            selectionBox,
+            e('svg', { width: 200, height: 78, viewBox: '0 0 200 78', className: 'w-full h-full drop-shadow-sm' },
+              e('path', {
+                d: 'M 2,13 L 2,65 A 98,10 0 0,0 198,65 L 198,13 Z',
+                fill: sw.bg, stroke: sw.border, strokeWidth: 2
+              }),
+              e('ellipse', { cx: 100, cy: 13, rx: 98, ry: 10, fill: sw.bg, stroke: sw.border, strokeWidth: 2 })
+            ),
+            e('div', { className: 'absolute inset-x-0 top-[22px] bottom-2 flex flex-col justify-center px-3 pointer-events-none' },
+              e('div', { className: 'flex items-center justify-between gap-1' },
+                e('span', { className: 'font-body text-title-md truncate', style: { color: sw.text } }, data.label),
+                e('span', { className: 'px-1 py-0.5 rounded-xs font-mono text-mono-xs shrink-0 border', style: { color: sw.border, borderColor: sw.border } }, data.badge || 'CLOUD')
+              ),
+              data.subtitle && e('span', { className: 'font-body text-body-sm text-light-on-surface-variant truncate' }, data.subtitle)
+            )
+          );
+        }
+
+        if (isWait) {
+          return e('div', { className: 'relative w-[200px] h-[70px] flex items-center' },
+            handles,
+            selectionBox,
+            e('svg', { width: 200, height: 70, viewBox: '0 0 200 70', className: 'w-full h-full drop-shadow-sm' },
+              e('path', {
+                d: 'M 2,2 L 154,2 A 44,33 0 0,1 154,68 L 2,68 Z',
+                fill: sw.bg, stroke: sw.border, strokeWidth: 2, strokeLinejoin: 'round'
+              })
+            ),
+            e('div', { className: 'absolute inset-0 flex flex-col justify-center pl-3 pr-7 pointer-events-none' },
+              e('div', { className: 'flex items-center justify-between gap-1' },
+                e('div', { className: 'flex items-center gap-1 min-w-0' },
+                  e('span', { className: 'material-symbols-outlined text-[15px] shrink-0', style: { color: sw.border } }, 'hourglass_empty'),
+                  e('span', { className: 'font-body text-title-md truncate', style: { color: sw.text } }, data.label)
+                ),
+                e('span', { className: 'font-mono text-mono-xs shrink-0', style: { color: sw.border } }, data.badge || 'ASYNC')
+              ),
+              data.subtitle && e('span', { className: 'font-body text-body-sm text-light-on-surface-variant truncate pl-4' }, data.subtitle)
+            )
+          );
+        }
+
+        return e('div', {
+          className: (isTerminal ? 'rounded-full h-[46px] justify-center items-center ' : 'rounded min-h-[68px] flex-col ') +
+            'w-[200px] py-gutter-sm flex cad-node-shadow relative transition-shadow ' +
+            (isSubflow ? 'px-5 ' : 'px-gutter-md ') +
+            (selected ? 'ring-2 ring-light-primary ring-offset-2' : ''),
+          style: {
+            backgroundColor: sw.bg,
+            border: isApi ? ('2px dashed ' + sw.border) : ('2px solid ' + sw.border),
+            borderTop: isParentflow ? ('3px dashed ' + sw.border) : undefined,
+            color: sw.text
+          }
+        },
+          handles,
+          isSubflow && e('div', { className: 'absolute inset-y-0 left-2 w-0.5 pointer-events-none', style: { backgroundColor: sw.border } }),
+          isSubflow && e('div', { className: 'absolute inset-y-0 right-2 w-0.5 pointer-events-none', style: { backgroundColor: sw.border } }),
+          isTerminal
+            ? e('div', { className: 'flex items-center gap-gutter-sm' },
+                e('span', { className: 'w-2 h-2 rounded-full shrink-0', style: { backgroundColor: sw.border } }),
+                e('span', { className: 'font-body text-title-md whitespace-nowrap' }, data.label)
+              )
+            : e(React.Fragment, null,
+                e('div', { className: 'flex items-center justify-between gap-gutter-sm' },
+                  e('div', { className: 'flex items-center gap-1 min-w-0' },
+                    isParentflow && e('span', { className: 'material-symbols-outlined text-[14px] shrink-0', style: { color: sw.border } }, 'north_west'),
+                    e('span', { className: 'font-body text-title-md truncate' }, data.label)
+                  ),
+                  data.badge && e('span', { className: 'font-mono text-mono-xs shrink-0', style: { color: sw.border } }, data.badge)
+                ),
+                data.subtitle && e('span', { className: 'font-body text-body-sm text-light-on-surface-variant' }, data.subtitle)
+              )
+        );
+      }
+
+      const initialNodes = [
+        { id: 'n1', type: 'flowcad', position: { x: 220, y: 40 },  data: { kind: 'terminal', label: 'Git Push (main)', color: 'slate', typeLabel: '시작 · 종료' } },
+        { id: 'n2', type: 'flowcad', position: { x: 220, y: 140 }, data: { kind: 'process',  label: '빌드 및 린트 검사', subtitle: 'TypeScript + ESLint', badge: '01', color: 'indigo', typeLabel: '프로세스' } },
+        { id: 'n3', type: 'flowcad', position: { x: 220, y: 260 }, data: { kind: 'decision', label: '단위 테스트 통과?', subtitle: 'Jest · Coverage 85%', color: 'amber', typeLabel: '조건 분기' }, selected: true },
+        { id: 'n4', type: 'flowcad', position: { x: 220, y: 420 }, data: { kind: 'process',  label: 'Docker 이미지 빌드', subtitle: 'Multi-stage linux/amd64', badge: '02', color: 'teal', typeLabel: '프로세스' } },
+        { id: 'n5', type: 'flowcad', position: { x: 500, y: 276 }, data: { kind: 'alert',    label: 'Slack 실패 알림', subtitle: '파이프라인 중단 및 로그', badge: 'ERR', color: 'crimson', typeLabel: '예외 · 오류' } },
+        { id: 'n6', type: 'flowcad', position: { x: 500, y: 414 }, data: { kind: 'database', label: '아티팩트 저장소', subtitle: 'AWS ECR · v2.4.12', badge: 'CLOUD', color: 'slate', typeLabel: '데이터 저장소' } },
+        { id: 'n7', type: 'flowcad', position: { x: 220, y: 540 }, data: { kind: 'subflow',  label: '스테이징 배포 (서브)', subtitle: '더블클릭으로 상세 순서도 이동', badge: 'SUB ↗', color: 'teal', typeLabel: '하위 순서도', targetFlowId: 'sub-staging' } },
+        { id: 'n8', type: 'flowcad', position: { x: 220, y: 660 }, data: { kind: 'terminal', label: '프로덕션 카나리 배포', color: 'emerald', typeLabel: '시작 · 종료' } }
+      ];
+
+      const initialEdges = [
+        { id: 'e1-2', source: 'n1', target: 'n2', type: 'smoothstep', markerEnd: { type: MarkerType.ArrowClosed, color: '#2C3531' }, style: { stroke: '#2C3531', strokeWidth: 1.75 } },
+        { id: 'e2-3', source: 'n2', target: 'n3', type: 'smoothstep', markerEnd: { type: MarkerType.ArrowClosed, color: '#2C3531' }, style: { stroke: '#2C3531', strokeWidth: 1.75 } },
+        { id: 'e3-4', source: 'n3', target: 'n4', type: 'smoothstep', label: '예 (통과)', labelBgStyle: { fill: '#FFFFFF' }, labelStyle: { fill: '#047857', fontWeight: 600, fontSize: 11 }, markerEnd: { type: MarkerType.ArrowClosed, color: '#047857' }, style: { stroke: '#047857', strokeWidth: 1.75 } },
+        { id: 'e3-5', source: 'n3', sourceHandle: 'right', target: 'n5', targetHandle: 'left', type: 'smoothstep', label: '아니오', labelBgStyle: { fill: '#FFFFFF' }, labelStyle: { fill: '#B91C1C', fontWeight: 600, fontSize: 11 }, markerEnd: { type: MarkerType.ArrowClosed, color: '#B91C1C' }, style: { stroke: '#B91C1C', strokeWidth: 1.75 } },
+        { id: 'e4-6', source: 'n4', sourceHandle: 'right', target: 'n6', targetHandle: 'left', type: 'smoothstep', animated: true, label: 'Push', labelBgStyle: { fill: '#FFFFFF' }, labelStyle: { fill: '#4338CA', fontWeight: 600, fontSize: 11 }, markerEnd: { type: MarkerType.ArrowClosed, color: '#4338CA' }, style: { stroke: '#4338CA', strokeWidth: 1.75, strokeDasharray: '5 4' } },
+        { id: 'e4-7', source: 'n4', target: 'n7', type: 'smoothstep', markerEnd: { type: MarkerType.ArrowClosed, color: '#2C3531' }, style: { stroke: '#2C3531', strokeWidth: 1.75 } },
+        { id: 'e7-8', source: 'n7', target: 'n8', type: 'smoothstep', markerEnd: { type: MarkerType.ArrowClosed, color: '#047857' }, style: { stroke: '#047857', strokeWidth: 1.75 } }
+      ];
+
+      const INITIAL_FLOWS = {
+        root: {
+          id: 'root',
+          title: 'CI/CD 배포 파이프라인',
+          parentId: null,
+          nodes: initialNodes,
+          edges: initialEdges
+        },
+        'sub-staging': {
+          id: 'sub-staging',
+          title: '스테이징 배포 상세',
+          parentId: 'root',
+          nodes: [
+            { id: 's1', type: 'flowcad', position: { x: 220, y: 40 },  data: { kind: 'parentflow', label: '상위: CI/CD 파이프라인', subtitle: '더블클릭하여 상위로 복귀', badge: 'UP ↖', color: 'slate', typeLabel: '상위 순서도', targetFlowId: 'root' } },
+            { id: 's2', type: 'flowcad', position: { x: 220, y: 160 }, data: { kind: 'api', label: 'Helm 차트 배포 요청', subtitle: 'K8s API · staging-ns', badge: 'API ↗', color: 'indigo', typeLabel: '외부 API' } },
+            { id: 's3', type: 'flowcad', position: { x: 220, y: 280 }, data: { kind: 'wait', label: 'Pod Ready 대기', subtitle: 'Timeout 120s · Healthcheck', badge: 'ASYNC', color: 'teal', typeLabel: '대기 · 비동기' } },
+            { id: 's4', type: 'flowcad', position: { x: 500, y: 280 }, data: { kind: 'database', label: '배포 상태 기록', subtitle: 'PostgreSQL · Audit Log', badge: 'ON-PREM', color: 'slate', typeLabel: '데이터 저장소' } },
+            { id: 's5', type: 'flowcad', position: { x: 220, y: 400 }, data: { kind: 'terminal', label: '스테이징 검증 완료', color: 'emerald', typeLabel: '시작 · 종료' } }
+          ],
+          edges: [
+            { id: 'se1-2', source: 's1', target: 's2', type: 'smoothstep', markerEnd: { type: MarkerType.ArrowClosed, color: '#2C3531' }, style: { stroke: '#2C3531', strokeWidth: 1.75 } },
+            { id: 'se2-3', source: 's2', target: 's3', type: 'smoothstep', markerEnd: { type: MarkerType.ArrowClosed, color: '#2C3531' }, style: { stroke: '#2C3531', strokeWidth: 1.75 } },
+            { id: 'se3-4', source: 's3', sourceHandle: 'right', target: 's4', targetHandle: 'left', type: 'smoothstep', animated: true, label: 'Log', labelBgStyle: { fill: '#FFFFFF' }, labelStyle: { fill: '#334155', fontWeight: 600, fontSize: 11 }, markerEnd: { type: MarkerType.ArrowClosed, color: '#334155' }, style: { stroke: '#334155', strokeWidth: 1.75, strokeDasharray: '5 4' } },
+            { id: 'se3-5', source: 's3', target: 's5', type: 'smoothstep', markerEnd: { type: MarkerType.ArrowClosed, color: '#047857' }, style: { stroke: '#047857', strokeWidth: 1.75 } }
+          ]
+        }
+      };
+
+      function App() {
+        const [flows, setFlows] = useState(INITIAL_FLOWS);
+        const [activeFlowId, setActiveFlowId] = useState('root');
+        const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
+        const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
+        const [texture, setTexture] = useState('paper');
+        const [showRuler, setShowRuler] = useState(true);
+        const [showGrid, setShowGrid] = useState(true);
+        const [snapToGrid, setSnapToGrid] = useState(true);
+        const [edgeType, setEdgeType] = useState('smoothstep');
+        const [selectedId, setSelectedId] = useState('n3');
+        const [selectedEdgeId, setSelectedEdgeId] = useState(null);
+        const [viewport, setViewport] = useState({ x: 0, y: 0, zoom: 1 });
+        const [showJsonModal, setShowJsonModal] = useState(false);
+        const [jsonText, setJsonText] = useState('');
+        const [jsonError, setJsonError] = useState('');
+        const [jsonCopied, setJsonCopied] = useState(false);
+
+        const nodeTypes = useMemo(() => ({ flowcad: FlowCADNode }), []);
+
+        const selectedNode = useMemo(
+          () => nodes.find(n => n.id === selectedId) || nodes[0],
+          [nodes, selectedId]
+        );
+
+        const selectedEdge = useMemo(
+          () => edges.find(ed => ed.id === selectedEdgeId) || null,
+          [edges, selectedEdgeId]
+        );
+
+        const switchFlow = useCallback((targetFlowId) => {
+          if (!targetFlowId || targetFlowId === activeFlowId || !flows[targetFlowId]) return;
+          setFlows((prev) => ({
+            ...prev,
+            [activeFlowId]: { ...prev[activeFlowId], nodes, edges }
+          }));
+          const nextFlow = flows[targetFlowId];
+          setActiveFlowId(targetFlowId);
+          setNodes(nextFlow.nodes);
+          setEdges(nextFlow.edges);
+          setSelectedId(nextFlow.nodes[0]?.id || '');
+          setSelectedEdgeId(null);
+        }, [activeFlowId, flows, nodes, edges, setNodes, setEdges]);
+
+        const breadcrumb = useMemo(() => {
+          const trail = [];
+          let cur = flows[activeFlowId];
+          let guard = 0;
+          while (cur && guard < 10) {
+            trail.unshift(cur);
+            cur = cur.parentId ? flows[cur.parentId] : null;
+            guard++;
+          }
+          return trail;
+        }, [flows, activeFlowId]);
+
+        const getRulerTicks = useCallback((offset, zoom, lengthPx) => {
+          const safeZoom = zoom || 1;
+          const majorStep = safeZoom < 0.55 ? 200 : safeZoom > 1.8 ? 50 : 100;
+          const minorStep = majorStep / 5;
+          const startMinor = Math.floor((-offset / safeZoom) / minorStep) * minorStep;
+          const endMinor = Math.ceil(((lengthPx - offset) / safeZoom) / minorStep) * minorStep;
+          const majors = [];
+          const minors = [];
+          for (let w = startMinor; w <= endMinor; w += minorStep) {
+            const pos = w * safeZoom + offset;
+            if (pos < -20 || pos > lengthPx + 20) continue;
+            const rounded = Math.round(w);
+            if (rounded % majorStep === 0) {
+              majors.push({ world: rounded, pos });
+            } else {
+              minors.push({ world: rounded, pos });
+            }
+          }
+          return { majors, minors };
+        }, []);
+
+        const hTicks = useMemo(
+          () => getRulerTicks(viewport.x, viewport.zoom, 1200),
+          [viewport.x, viewport.zoom, getRulerTicks]
+        );
+
+        const vTicks = useMemo(
+          () => getRulerTicks(viewport.y, viewport.zoom, 900),
+          [viewport.y, viewport.zoom, getRulerTicks]
+        );
+
+        const texStyle = useMemo(() => {
+          const z = viewport.zoom || 1;
+          const x = viewport.x || 0;
+          const y = viewport.y || 0;
+          const g100 = (100 * z).toFixed(2) + 'px ' + (100 * z).toFixed(2) + 'px';
+          const g20 = (20 * z).toFixed(2) + 'px ' + (20 * z).toFixed(2) + 'px';
+          const pos = x.toFixed(2) + 'px ' + y.toFixed(2) + 'px';
+
+          if (texture === 'grid') {
+            return {
+              backgroundSize: `${g100}, ${g100}, ${g20}, ${g20}`,
+              backgroundPosition: `${pos}, ${pos}, ${pos}, ${pos}`
+            };
+          }
+          if (texture === 'paper') {
+            const p8 = (8 * z).toFixed(2) + 'px ' + (8 * z).toFixed(2) + 'px';
+            const p13 = (13 * z).toFixed(2) + 'px ' + (13 * z).toFixed(2) + 'px';
+            const pos2 = (x + 4 * z).toFixed(2) + 'px ' + (y + 4 * z).toFixed(2) + 'px';
+            return {
+              backgroundSize: `${p8}, ${p13}, ${g100}, ${g100}`,
+              backgroundPosition: `${pos}, ${pos2}, ${pos}, ${pos}`
+            };
+          }
+          if (texture === 'linen') {
+            const l4 = (4 * z).toFixed(2) + 'px ' + (4 * z).toFixed(2) + 'px';
+            return {
+              backgroundSize: `${l4}, ${l4}, ${g100}, ${g100}`,
+              backgroundPosition: `${pos}, ${pos}, ${pos}, ${pos}`
+            };
+          }
+          const m6 = (6 * z).toFixed(2) + 'px ' + (6 * z).toFixed(2) + 'px';
+          return {
+            backgroundSize: `100% 100%, ${m6}`,
+            backgroundPosition: `0px 0px, ${pos}`
+          };
+        }, [texture, viewport.x, viewport.y, viewport.zoom]);
+
+        const onConnect = useCallback((params) => {
+          setEdges((eds) => addEdge({
+            ...params,
+            type: edgeType,
+            markerEnd: { type: MarkerType.ArrowClosed, color: '#2C3531' },
+            style: { stroke: '#2C3531', strokeWidth: 1.75 }
+          }, eds));
+        }, [edgeType, setEdges]);
+
+        const onNodeClick = useCallback((_, node) => {
+          setSelectedId(node.id);
+          setSelectedEdgeId(null);
+        }, []);
+
+        const onEdgeClick = useCallback((_, edge) => {
+          setSelectedEdgeId(edge.id);
+        }, []);
+
+        const updateEdgeLabel = (val) => {
+          setEdges((eds) => eds.map(ed => ed.id === selectedEdgeId ? {
+            ...ed,
+            label: val,
+            labelBgStyle: { fill: '#FFFFFF' },
+            labelStyle: { fill: ed.style?.stroke || '#2C3531', fontWeight: 600, fontSize: 11 }
+          } : ed));
+        };
+
+        const toggleEdgeDashed = () => {
+          setEdges((eds) => eds.map(ed => {
+            if (ed.id !== selectedEdgeId) return ed;
+            const nextDash = ed.style?.strokeDasharray ? undefined : '5 4';
+            return { ...ed, style: { ...ed.style, strokeDasharray: nextDash } };
+          }));
+        };
+
+        const toggleEdgeAnimated = () => {
+          setEdges((eds) => eds.map(ed => ed.id === selectedEdgeId ? { ...ed, animated: !ed.animated } : ed));
+        };
+
+        const updateEdgeColor = (hex) => {
+          setEdges((eds) => eds.map(ed => ed.id === selectedEdgeId ? {
+            ...ed,
+            style: { ...ed.style, stroke: hex },
+            markerEnd: { type: MarkerType.ArrowClosed, color: hex },
+            labelStyle: { ...(ed.labelStyle || { fontWeight: 600, fontSize: 11 }), fill: hex }
+          } : ed));
+        };
+
+        const updateSelectedEdgeType = (newType) => {
+          setEdges((eds) => eds.map(ed => ed.id === selectedEdgeId ? { ...ed, type: newType } : ed));
+        };
+
+        const deleteSelectedNode = () => {
+          if (!selectedId) return;
+          setNodes((nds) => {
+            const remaining = nds.filter(n => n.id !== selectedId);
+            setSelectedId(remaining[0]?.id || '');
+            return remaining;
+          });
+          setEdges((eds) => eds.filter(ed => ed.source !== selectedId && ed.target !== selectedId));
+        };
+
+        const deleteSelectedEdge = () => {
+          if (!selectedEdgeId) return;
+          setEdges((eds) => eds.filter(ed => ed.id !== selectedEdgeId));
+          setSelectedEdgeId(null);
+        };
+
+        const openJsonModal = () => {
+          const snapshot = {
+            activeFlowId,
+            flows: {
+              ...flows,
+              [activeFlowId]: { ...flows[activeFlowId], nodes, edges }
+            }
+          };
+          setJsonText(JSON.stringify(snapshot, null, 2));
+          setJsonError('');
+          setJsonCopied(false);
+          setShowJsonModal(true);
+        };
+
+        const copyJsonToClipboard = () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(jsonText).then(() => {
+              setJsonCopied(true);
+              setTimeout(() => setJsonCopied(false), 1800);
+            }).catch(() => {});
+          }
+        };
+
+        const applyJsonImport = () => {
+          try {
+            const parsed = JSON.parse(jsonText);
+            if (parsed && parsed.flows && typeof parsed.flows === 'object') {
+              const targetId = (parsed.activeFlowId && parsed.flows[parsed.activeFlowId])
+                ? parsed.activeFlowId
+                : Object.keys(parsed.flows)[0];
+              if (!targetId || !Array.isArray(parsed.flows[targetId]?.nodes)) {
+                setJsonError('유효한 flows 구조가 아닙니다.');
+                return;
+              }
+              setFlows(parsed.flows);
+              setActiveFlowId(targetId);
+              setNodes(parsed.flows[targetId].nodes || []);
+              setEdges(parsed.flows[targetId].edges || []);
+              setSelectedId(parsed.flows[targetId].nodes[0]?.id || '');
+              setSelectedEdgeId(null);
+              setShowJsonModal(false);
+              setJsonError('');
+              return;
+            }
+            if (parsed && Array.isArray(parsed.nodes) && Array.isArray(parsed.edges)) {
+              setNodes(parsed.nodes);
+              setEdges(parsed.edges);
+              setSelectedId(parsed.nodes[0]?.id || '');
+              setSelectedEdgeId(null);
+              setShowJsonModal(false);
+              setJsonError('');
+              return;
+            }
+            setJsonError('flows 또는 nodes/edges 배열이 포함된 JSON을 입력해 주세요.');
+          } catch (err) {
+            setJsonError('JSON 파싱 오류: ' + (err?.message || '형식을 확인해 주세요.'));
+          }
+        };
+
+        const onNodeDoubleClick = useCallback((_, node) => {
+          const kind = node?.data?.kind;
+          if (kind === 'subflow' || kind === 'parentflow') {
+            const target = node?.data?.targetFlowId || (kind === 'parentflow' ? (flows[activeFlowId]?.parentId || 'root') : null);
+            if (target && flows[target]) {
+              switchFlow(target);
+            }
+          }
+        }, [flows, activeFlowId, switchFlow]);
+
+        const updateSelectedColor = (colorKey) => {
+          setNodes((nds) => nds.map(n => n.id === selectedId ? { ...n, data: { ...n.data, color: colorKey } } : n));
+        };
+
+        const updateSelectedLabel = (val) => {
+          setNodes((nds) => nds.map(n => n.id === selectedId ? { ...n, data: { ...n.data, label: val } } : n));
+        };
+
+        const updateSelectedBadge = (badgeVal) => {
+          setNodes((nds) => nds.map(n => n.id === selectedId ? { ...n, data: { ...n.data, badge: badgeVal } } : n));
+        };
+
+        const addBlock = (kind, label, color, typeLabel, defaultBadge) => {
+          const id = 'n' + (nodes.length + 1) + '-' + Date.now().toString().slice(-3);
+          let targetFlowId = undefined;
+          let subtitle = '새 노드 · 드래그하여 이동';
+
+          if (kind === 'subflow') {
+            targetFlowId = 'sub-' + Date.now().toString().slice(-4);
+            subtitle = '더블클릭으로 상세 순서도 이동';
+            const parentTitle = flows[activeFlowId]?.title || '상위 순서도';
+            setFlows((prev) => ({
+              ...prev,
+              [targetFlowId]: {
+                id: targetFlowId,
+                title: label + ' 상세',
+                parentId: activeFlowId,
+                nodes: [
+                  { id: 'sf-up-' + targetFlowId, type: 'flowcad', position: { x: 220, y: 60 }, data: { kind: 'parentflow', label: '상위: ' + parentTitle, subtitle: '더블클릭하여 상위로 복귀', badge: 'UP ↖', color: 'slate', typeLabel: '상위 순서도', targetFlowId: activeFlowId } },
+                  { id: 'sf-p1-' + targetFlowId, type: 'flowcad', position: { x: 220, y: 190 }, data: { kind: 'process', label: '세부 처리 단계', subtitle: '하위 흐름 편집', badge: '01', color: 'teal', typeLabel: '프로세스' } }
+                ],
+                edges: [
+                  { id: 'sf-e1-' + targetFlowId, source: 'sf-up-' + targetFlowId, target: 'sf-p1-' + targetFlowId, type: 'smoothstep', markerEnd: { type: MarkerType.ArrowClosed, color: '#2C3531' }, style: { stroke: '#2C3531', strokeWidth: 1.75 } }
+                ]
+              }
+            }));
+          } else if (kind === 'parentflow') {
+            targetFlowId = flows[activeFlowId]?.parentId || 'root';
+            subtitle = '더블클릭하여 상위로 복귀';
+          }
+
+          const newNode = {
+            id,
+            type: 'flowcad',
+            position: { x: 260 + (nodes.length % 3) * 40, y: 200 + (nodes.length % 4) * 40 },
+            data: { kind, label, subtitle, badge: defaultBadge || 'NEW', color, typeLabel, targetFlowId }
+          };
+          setNodes((nds) => nds.concat(newNode));
+          setSelectedId(id);
+        };
+
+        const switchEdgeStyle = (newType) => {
+          setEdgeType(newType);
+          setEdges((eds) => eds.map(ed => ({ ...ed, type: newType })));
+        };
+
+        const activeTex = TEXTURES.find(t => t.id === texture) || TEXTURES[0];
+
+        return e('div', { className: 'min-h-screen flex flex-col bg-light-surface text-light-on-surface' },
+          // Top Header — Luminous Charcoal-to-Teal Gradient + Glowing Light Flares & Metallic Secondary CTA
+          e('header', { className: 'h-toolbar-h topbar-luminous text-theme-ice border-b border-border-strong px-gutter-md flex items-center justify-between gap-gutter-md z-30 shrink-0' },
+            e('div', { className: 'flex items-center gap-gutter-md min-w-0 relative z-10' },
+              e('div', { className: 'flex items-center gap-gutter-sm' },
+                e('div', {
+                  className: 'w-7 h-7 rounded-sm bg-theme-teal text-theme-ice flex items-center justify-center shrink-0 border border-theme-ice/40',
+                  style: { boxShadow: '0 0 12px rgba(209, 232, 226, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3)' }
+                },
+                  e('span', { className: 'material-symbols-outlined text-[16px]' }, 'account_tree')
+                ),
+                e('span', { className: 'font-headline text-headline-sm text-theme-ice tracking-tight' }, 'FlowCAD')
+              ),
+              e('div', { className: 'h-4 w-px bg-theme-ice/25' }),
+              e('div', { className: 'flex items-center gap-gutter-sm min-w-0' },
+                e('span', { className: 'font-body text-title-md text-theme-ice truncate' }, 'CI/CD 배포 파이프라인'),
+                e('span', {
+                  className: 'px-gutter-sm py-0.5 rounded-full bg-theme-teal/90 text-theme-ice font-mono text-mono-xs shrink-0 border border-theme-ice/35',
+                  style: { boxShadow: '0 0 10px rgba(209, 232, 226, 0.25)' }
+                }, 'React Flow')
+              )
+            ),
+
+            // Quick Texture Switcher in Top Bar
+            e('div', { className: 'flex items-center gap-gutter-xs bg-light-surface-container-lowest/10 p-1 rounded-sm border border-theme-ice/20 backdrop-blur-sm relative z-10' },
+              TEXTURES.map(t => e('button', {
+                key: t.id,
+                type: 'button',
+                onClick: () => setTexture(t.id),
+                className: 'px-gutter-sm py-1 rounded-xs font-body text-label-sm transition-all ' +
+                  (texture === t.id ? 'btn-metallic-secondary font-semibold' : 'text-theme-ice/80 hover:text-theme-ice')
+              }, t.label))
+            ),
+
+            e('div', { className: 'flex items-center gap-gutter-sm shrink-0 relative z-10' },
+              e('div', { className: 'flex items-center gap-gutter-xs bg-light-surface-container-lowest/10 p-1 rounded-sm border border-theme-ice/20 backdrop-blur-sm' },
+                e('button', {
+                  type: 'button',
+                  onClick: () => setShowRuler(!showRuler),
+                  className: 'inline-flex items-center gap-1 px-gutter-sm py-1 rounded-xs font-body text-label-sm ' +
+                    (showRuler ? 'bg-theme-teal text-theme-ice border border-theme-ice/30' : 'text-theme-ice/70 hover:text-theme-ice')
+                }, e('span', { className: 'material-symbols-outlined text-[15px]' }, 'straighten'), '눈금자'),
+                e('button', {
+                  type: 'button',
+                  onClick: () => setShowGrid(!showGrid),
+                  className: 'inline-flex items-center gap-1 px-gutter-sm py-1 rounded-xs font-body text-label-sm ' +
+                    (showGrid ? 'bg-theme-teal text-theme-ice border border-theme-ice/30' : 'text-theme-ice/70 hover:text-theme-ice')
+                }, e('span', { className: 'material-symbols-outlined text-[15px]' }, 'grid_on'), '격자'),
+                e('button', {
+                  type: 'button',
+                  onClick: () => setSnapToGrid(!snapToGrid),
+                  className: 'inline-flex items-center gap-1 px-gutter-sm py-1 rounded-xs font-body text-label-sm ' +
+                    (snapToGrid ? 'bg-theme-teal text-theme-ice border border-theme-ice/30' : 'text-theme-ice/70 hover:text-theme-ice')
+                }, e('span', { className: 'material-symbols-outlined text-[15px]' }, 'magnet'), '스냅')
+              ),
+              e('button', {
+                type: 'button',
+                onClick: openJsonModal,
+                className: 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs h-8 rounded-sm bg-theme-ice/10 hover:bg-theme-ice/20 border border-theme-ice/25 text-theme-ice font-body text-label-md transition-colors'
+              }, e('span', { className: 'material-symbols-outlined text-[15px]' }, 'data_object'), 'JSON'),
+              e('button', {
+                type: 'button',
+                onClick: () => addBlock('process', '새 프로세스', 'indigo', '프로세스', '01'),
+                className: 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs h-8 rounded-sm btn-metallic-secondary font-body text-label-lg font-semibold'
+              }, e('span', { className: 'material-symbols-outlined text-[16px]' }, 'add'), '블록 추가')
+            )
+          ),
+
+          // Main 3-Pane Workspace
+          e('div', { className: 'flex-1 flex min-h-0' },
+            // Left Stencil Library
+            e('aside', { className: 'w-60 bg-light-surface-container-lowest border-r border-border-subtle flex flex-col shrink-0 z-20 p-panel-pad gap-gutter-md overflow-y-auto' },
+              e('div', { className: 'flex items-center justify-between' },
+                e('h2', { className: 'font-body text-label-lg text-light-on-surface' }, '클릭하여 블록 추가'),
+                e('span', { className: 'font-mono text-mono-xs text-light-primary' }, '11 TYPES')
+              ),
+
+              [
+                {
+                  group: '기본 제어',
+                  items: [
+                    { kind: 'terminal', label: '시작 · 종료', color: 'emerald', typeLabel: '시작 · 종료', badge: '' },
+                    { kind: 'trigger',  label: '이벤트 · 트리거', color: 'amber', typeLabel: '이벤트 · 트리거', badge: 'EVENT' },
+                    { kind: 'process',  label: '프로세스', color: 'indigo', typeLabel: '프로세스', badge: '01' },
+                    { kind: 'decision', label: '조건 분기', color: 'amber', typeLabel: '조건 분기', badge: '' },
+                    { kind: 'io',       label: '입/출력 (I/O)', color: 'teal', typeLabel: '입/출력', badge: 'I/O' }
+                  ]
+                },
+                {
+                  group: '시스템 · 데이터',
+                  items: [
+                    { kind: 'database', label: '데이터 저장소', color: 'slate', typeLabel: '데이터 저장소', badge: 'CLOUD' },
+                    { kind: 'api',      label: '외부 API 호출', color: 'indigo', typeLabel: '외부 API', badge: 'API ↗' },
+                    { kind: 'wait',     label: '대기 · 비동기', color: 'teal', typeLabel: '대기 · 비동기', badge: 'ASYNC' },
+                    { kind: 'alert',    label: '예외 · 오류', color: 'crimson', typeLabel: '예외 · 오류', badge: 'ERR' }
+                  ]
+                },
+                {
+                  group: '계층 링크',
+                  items: [
+                    { kind: 'subflow',    label: '하위 순서도', color: 'teal', typeLabel: '하위 순서도', badge: 'SUB ↗' },
+                    { kind: 'parentflow', label: '상위 순서도', color: 'slate', typeLabel: '상위 순서도', badge: 'UP ↖' }
+                  ]
+                }
+              ].map(sec => e('div', { key: sec.group, className: 'flex flex-col gap-gutter-xs' },
+                e('span', { className: 'font-body text-label-sm text-light-on-surface-variant' }, sec.group),
+                e('div', { className: 'grid grid-cols-2 gap-gutter-xs' },
+                  sec.items.map(item => {
+                    const sw = SWATCHES[item.color];
+                    const preview =
+                      item.kind === 'terminal'
+                        ? e('svg', { width: 44, height: 22, viewBox: '0 0 44 22', className: 'shrink-0' },
+                            e('rect', { x: 2, y: 3, width: 40, height: 16, rx: 8, fill: sw.bg, stroke: sw.border, strokeWidth: 1.75 }),
+                            e('circle', { cx: 11, cy: 11, r: 2.1, fill: sw.border }),
+                            e('line', { x1: 16, y1: 11, x2: 34, y2: 11, stroke: sw.border, strokeOpacity: 0.45, strokeWidth: 1.5, strokeLinecap: 'round' })
+                          )
+                        : item.kind === 'trigger'
+                        ? e('svg', { width: 44, height: 22, viewBox: '0 0 44 22', className: 'shrink-0' },
+                            e('path', { d: 'M 9,3 L 36,3 L 42,11 L 36,19 L 9,19 A 7,8 0 0,1 9,3 Z', fill: sw.bg, stroke: sw.border, strokeWidth: 1.75, strokeLinejoin: 'round' }),
+                            e('path', { d: 'M14,6.5 L11.5,11.5 L14.5,11.5 L12.5,16 L17.5,10 L14.5,10 Z', fill: sw.border }),
+                            e('line', { x1: 20, y1: 11, x2: 33, y2: 11, stroke: sw.border, strokeOpacity: 0.45, strokeWidth: 1.5, strokeLinecap: 'round' })
+                          )
+                        : item.kind === 'decision'
+                        ? e('svg', { width: 44, height: 22, viewBox: '0 0 44 22', className: 'shrink-0' },
+                            e('polygon', { points: '22,1.5 42,11 22,20.5 2,11', fill: sw.bg, stroke: sw.border, strokeWidth: 1.75, strokeLinejoin: 'round' }),
+                            e('line', { x1: 15, y1: 11, x2: 29, y2: 11, stroke: sw.border, strokeOpacity: 0.5, strokeWidth: 1.5, strokeLinecap: 'round' })
+                          )
+                        : item.kind === 'io'
+                        ? e('svg', { width: 44, height: 22, viewBox: '0 0 44 22', className: 'shrink-0' },
+                            e('polygon', { points: '8,3 42,3 36,19 2,19', fill: sw.bg, stroke: sw.border, strokeWidth: 1.75, strokeLinejoin: 'round' }),
+                            e('line', { x1: 12, y1: 11, x2: 31, y2: 11, stroke: sw.border, strokeOpacity: 0.5, strokeWidth: 1.5, strokeLinecap: 'round' })
+                          )
+                        : item.kind === 'database'
+                        ? e('svg', { width: 44, height: 22, viewBox: '0 0 44 22', className: 'shrink-0' },
+                            e('path', { d: 'M 4,6 L 4,17 A 18,3 0 0,0 40,17 L 40,6 Z', fill: sw.bg, stroke: sw.border, strokeWidth: 1.65 }),
+                            e('ellipse', { cx: 22, cy: 6, rx: 18, ry: 3, fill: sw.bg, stroke: sw.border, strokeWidth: 1.65 }),
+                            e('line', { x1: 11, y1: 13, x2: 33, y2: 13, stroke: sw.border, strokeOpacity: 0.45, strokeWidth: 1.4, strokeLinecap: 'round' })
+                          )
+                        : item.kind === 'api'
+                        ? e('svg', { width: 44, height: 22, viewBox: '0 0 44 22', className: 'shrink-0' },
+                            e('rect', { x: 2, y: 2.5, width: 40, height: 17, rx: 3.5, fill: sw.bg, stroke: sw.border, strokeWidth: 1.65, strokeDasharray: '3.5 2' }),
+                            e('line', { x1: 7, y1: 11, x2: 26, y2: 11, stroke: sw.border, strokeOpacity: 0.5, strokeWidth: 1.5, strokeLinecap: 'round' }),
+                            e('path', { d: 'M32,13 L36.5,8.5 M33,8.5 L36.5,8.5 L36.5,12', fill: 'none', stroke: sw.border, strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round' })
+                          )
+                        : item.kind === 'wait'
+                        ? e('svg', { width: 44, height: 22, viewBox: '0 0 44 22', className: 'shrink-0' },
+                            e('path', { d: 'M 3,2.5 L 32,2.5 A 9,8.5 0 0,1 32,19.5 L 3,19.5 Z', fill: sw.bg, stroke: sw.border, strokeWidth: 1.75, strokeLinejoin: 'round' }),
+                            e('circle', { cx: 12, cy: 11, r: 3.5, fill: 'none', stroke: sw.border, strokeWidth: 1.3 }),
+                            e('path', { d: 'M12,9 L12,11 L13.5,12', fill: 'none', stroke: sw.border, strokeWidth: 1.2, strokeLinecap: 'round' }),
+                            e('line', { x1: 19, y1: 11, x2: 32, y2: 11, stroke: sw.border, strokeOpacity: 0.45, strokeWidth: 1.4, strokeLinecap: 'round' })
+                          )
+                        : item.kind === 'subflow'
+                        ? e('svg', { width: 44, height: 22, viewBox: '0 0 44 22', className: 'shrink-0' },
+                            e('rect', { x: 2, y: 2.5, width: 40, height: 17, rx: 3.5, fill: sw.bg, stroke: sw.border, strokeWidth: 1.75 }),
+                            e('line', { x1: 7, y1: 2.5, x2: 7, y2: 19.5, stroke: sw.border, strokeWidth: 1.4 }),
+                            e('line', { x1: 37, y1: 2.5, x2: 37, y2: 19.5, stroke: sw.border, strokeWidth: 1.4 }),
+                            e('line', { x1: 12, y1: 11, x2: 32, y2: 11, stroke: sw.border, strokeOpacity: 0.5, strokeWidth: 1.5, strokeLinecap: 'round' })
+                          )
+                        : item.kind === 'parentflow'
+                        ? e('svg', { width: 44, height: 22, viewBox: '0 0 44 22', className: 'shrink-0' },
+                            e('rect', { x: 2, y: 2.5, width: 40, height: 17, rx: 3.5, fill: sw.bg, stroke: sw.border, strokeWidth: 1.75 }),
+                            e('line', { x1: 4, y1: 2.5, x2: 40, y2: 2.5, stroke: sw.border, strokeWidth: 2.5, strokeDasharray: '4 2' }),
+                            e('path', { d: 'M13,14 L9,10 M9,13.5 L9,10 L12.5,10', fill: 'none', stroke: sw.border, strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round' }),
+                            e('line', { x1: 17, y1: 11.5, x2: 35, y2: 11.5, stroke: sw.border, strokeOpacity: 0.5, strokeWidth: 1.5, strokeLinecap: 'round' })
+                          )
+                        : item.kind === 'alert'
+                        ? e('svg', { width: 44, height: 22, viewBox: '0 0 44 22', className: 'shrink-0' },
+                            e('rect', { x: 2, y: 2.5, width: 40, height: 17, rx: 3.5, fill: sw.bg, stroke: sw.border, strokeWidth: 1.75 }),
+                            e('line', { x1: 7, y1: 9, x2: 26, y2: 9, stroke: sw.border, strokeOpacity: 0.7, strokeWidth: 1.5, strokeLinecap: 'round' }),
+                            e('line', { x1: 7, y1: 14, x2: 21, y2: 14, stroke: sw.border, strokeOpacity: 0.35, strokeWidth: 1.5, strokeLinecap: 'round' }),
+                            e('text', { x: 37, y: 11, textAnchor: 'end', fill: sw.border, fontFamily: 'IBM Plex Mono, monospace', fontSize: 7, fontWeight: 700 }, '!')
+                          )
+                        : e('svg', { width: 44, height: 22, viewBox: '0 0 44 22', className: 'shrink-0' },
+                            e('rect', { x: 2, y: 2.5, width: 40, height: 17, rx: 3.5, fill: sw.bg, stroke: sw.border, strokeWidth: 1.75 }),
+                            e('line', { x1: 7, y1: 9, x2: 25, y2: 9, stroke: sw.border, strokeOpacity: 0.55, strokeWidth: 1.5, strokeLinecap: 'round' }),
+                            e('line', { x1: 7, y1: 14, x2: 19, y2: 14, stroke: sw.border, strokeOpacity: 0.3, strokeWidth: 1.5, strokeLinecap: 'round' }),
+                            e('circle', { cx: 35, cy: 9, r: 1.6, fill: sw.border })
+                          );
+
+                    return e('button', {
+                      key: item.kind,
+                      type: 'button',
+                      onClick: () => addBlock(item.kind, item.label, item.color, item.typeLabel, item.badge),
+                      className: 'rounded-sm bg-light-surface-container-low border border-border-subtle hover:border-light-primary hover:bg-light-tertiary-container/35 px-1.5 py-1.5 flex flex-col items-center gap-1 transition-colors'
+                    },
+                      preview,
+                      e('span', { className: 'font-body text-label-sm text-light-on-surface text-center leading-tight' }, item.label)
+                    );
+                  })
+                )
+              )),
+
+              e('div', { className: 'flex flex-col gap-gutter-sm pt-gutter-md border-t border-border-subtle' },
+                e('h2', { className: 'font-body text-label-lg text-light-on-surface' }, '배경 질감 (Texture)'),
+                e('div', { className: 'grid grid-cols-2 gap-gutter-sm' },
+                  TEXTURES.map(t => e('button', {
+                    key: t.id,
+                    type: 'button',
+                    onClick: () => setTexture(t.id),
+                    className: 'rounded-sm p-gutter-sm border flex flex-col items-start gap-1 text-left ' +
+                      (texture === t.id ? 'border-light-primary bg-light-tertiary-container/40' : 'border-border-subtle bg-light-surface-container-low hover:border-light-primary')
+                  },
+                    e('div', { className: 'w-full h-5 rounded-xs border border-border-strong ' + t.cls }),
+                    e('span', { className: 'font-body text-label-sm text-light-on-surface' }, t.label)
+                  ))
+                )
+              ),
+
+              e('div', { className: 'mt-auto p-gutter-sm rounded-sm bg-light-tertiary-container/45 border border-light-primary/20 font-body text-body-sm text-light-on-surface' },
+                '노드를 드래그해 이동하고, 포트를 연결해 새 화살표를 만들 수 있습니다.'
+              )
+            ),
+
+            // Center React Flow Canvas with Hierarchy Tabs, Calm Ivory Rulers & Textures
+            e('main', { className: 'flex-1 flex flex-col min-w-0 relative overflow-hidden' },
+              // Hierarchy Breadcrumb & Multi-Canvas Tab Strip
+              e('div', { className: 'h-8 bg-light-surface-container-low border-b border-border-subtle px-gutter-md flex items-center justify-between gap-gutter-sm shrink-0 z-20' },
+                e('div', { className: 'flex items-center gap-1.5 min-w-0 overflow-x-auto' },
+                  e('span', { className: 'material-symbols-outlined text-[15px] text-light-primary shrink-0' }, 'account_tree'),
+                  breadcrumb.map((f, idx) => e(React.Fragment, { key: f.id },
+                    idx > 0 && e('span', { className: 'font-mono text-mono-xs text-light-on-surface-variant' }, '›'),
+                    e('button', {
+                      type: 'button',
+                      onClick: () => switchFlow(f.id),
+                      className: 'px-2 py-0.5 rounded-xs font-body text-label-sm whitespace-nowrap transition-colors ' +
+                        (f.id === activeFlowId
+                          ? 'bg-light-primary text-light-on-primary font-semibold'
+                          : 'text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface')
+                    }, f.title)
+                  ))
+                ),
+                e('div', { className: 'flex items-center gap-1.5 shrink-0' },
+                  Object.values(flows).map(f => e('button', {
+                    key: 'tab-' + f.id,
+                    type: 'button',
+                    onClick: () => switchFlow(f.id),
+                    className: 'px-2 py-0.5 rounded-xs font-mono text-mono-xs border transition-colors ' +
+                      (f.id === activeFlowId
+                        ? 'bg-light-tertiary-container border-light-primary text-light-on-tertiary-container font-semibold'
+                        : 'bg-light-surface-container-lowest border-border-subtle text-light-on-surface-variant hover:border-light-primary')
+                  }, f.id === 'root' ? '메인' : f.title))
+                )
+              ),
+
+              showRuler && e('div', { className: 'h-6 flex shrink-0 z-20 bg-ruler-surface border-b border-border-strong' },
+                e('div', { className: 'w-6 h-6 shrink-0 bg-ruler-surface border-r border-border-strong flex items-center justify-center' },
+                  e('span', { className: 'font-mono text-mono-xs text-ruler-ink' }, 'px')
+                ),
+                e('div', { className: 'flex-1 overflow-hidden' },
+                  e('svg', { width: '100%', height: 24, className: 'block select-none' },
+                    hTicks.minors.map(t => e('line', {
+                      key: 'hm-' + t.world,
+                      x1: t.pos, y1: 16, x2: t.pos, y2: 24,
+                      stroke: '#C5D2CE', strokeWidth: 1
+                    })),
+                    hTicks.majors.map(t => e('g', { key: 'hM-' + t.world, stroke: '#9EB3AE', strokeWidth: 1 },
+                      e('line', { x1: t.pos, y1: 0, x2: t.pos, y2: 24 }),
+                      e('text', { x: t.pos + 4, y: 11, fill: '#57605C', fontFamily: 'IBM Plex Mono, monospace', fontSize: 9, stroke: 'none' }, String(t.world))
+                    ))
+                  )
+                )
+              ),
+
+              e('div', { className: 'flex-1 flex min-h-0 relative' },
+                showRuler && e('div', { className: 'w-6 shrink-0 bg-ruler-surface border-r border-border-strong overflow-hidden z-20' },
+                  e('svg', { width: 24, height: '100%', className: 'block select-none' },
+                    vTicks.minors.map(t => e('line', {
+                      key: 'vm-' + t.world,
+                      x1: 16, y1: t.pos, x2: 24, y2: t.pos,
+                      stroke: '#C5D2CE', strokeWidth: 1
+                    })),
+                    vTicks.majors.map(t => e('g', { key: 'vM-' + t.world, stroke: '#9EB3AE', strokeWidth: 1 },
+                      e('line', { x1: 0, y1: t.pos, x2: 24, y2: t.pos }),
+                      e('text', { x: 3, y: t.pos + 10, fill: '#57605C', fontFamily: 'IBM Plex Mono, monospace', fontSize: 9, stroke: 'none' }, String(t.world))
+                    ))
+                  )
+                ),
+
+                e('div', { className: 'flex-1 relative min-h-[750px] ' + activeTex.cls, style: texStyle },
+                  e(ReactFlow, {
+                    nodes,
+                    edges,
+                    nodeTypes,
+                    onNodesChange,
+                    onEdgesChange,
+                    onConnect,
+                    onNodeClick,
+                    onEdgeClick,
+                    onNodeDoubleClick,
+                    onMove: (_, vp) => setViewport(vp),
+                    onMoveEnd: (_, vp) => setViewport(vp),
+                    snapToGrid,
+                    snapGrid: [20, 20],
+                    fitView: false,
+                    defaultViewport: { x: 0, y: 0, zoom: 1 }
+                  },
+                    showGrid && e(Background, { variant: 'lines', gap: 20, size: 1, color: 'rgba(17, 100, 102, 0.08)' }),
+                    e(MiniMap, {
+                      nodeColor: (n) => (SWATCHES[n.data?.color] || SWATCHES.indigo).border,
+                      maskColor: 'rgba(110, 118, 120, 0.36)',
+                      maskStrokeColor: '#116466',
+                      maskStrokeWidth: 1.5
+                    })
+                  )
+                )
+              )
+            ),
+
+            // Right Inspector (Node or Edge)
+            e('aside', { className: 'w-[280px] bg-light-surface-container-lowest border-l border-border-subtle flex flex-col shrink-0 z-20' },
+              e('div', { className: 'px-panel-pad py-gutter-md border-b border-border-subtle flex items-center justify-between bg-light-surface-container-low' },
+                e('div', { className: 'flex flex-col min-w-0' },
+                  e('span', { className: 'font-body text-label-sm text-light-primary' },
+                    selectedEdge ? '화살표 (Edge)' : (selectedNode?.data?.typeLabel || '노드')
+                  ),
+                  e('h2', { className: 'font-body text-title-md text-light-on-surface truncate' },
+                    selectedEdge ? (selectedEdge.label || (selectedEdge.source + ' → ' + selectedEdge.target)) : (selectedNode?.data?.label || '')
+                  )
+                ),
+                e('span', { className: 'px-gutter-sm py-0.5 rounded-xs bg-light-tertiary-container text-light-on-tertiary-container font-mono text-mono-xs shrink-0' },
+                  selectedEdge ? 'EDGE' : 'LIVE'
+                )
+              ),
+
+              selectedEdge
+                ? e('div', { className: 'flex-1 overflow-y-auto p-panel-pad flex flex-col gap-gutter-lg' },
+                    e('section', { className: 'flex flex-col gap-gutter-sm' },
+                      e('h3', { className: 'font-body text-label-lg text-light-on-surface' }, '화살표 라벨'),
+                      e('input', {
+                        type: 'text',
+                        placeholder: '예: 예 (통과), Push',
+                        value: selectedEdge.label || '',
+                        onChange: (ev) => updateEdgeLabel(ev.target.value),
+                        className: 'w-full px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-border-subtle font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0'
+                      })
+                    ),
+
+                    e('section', { className: 'flex flex-col gap-gutter-sm pt-gutter-md border-t border-border-subtle' },
+                      e('h3', { className: 'font-body text-label-lg text-light-on-surface' }, '선 스타일 · 애니메이션'),
+                      e('div', { className: 'grid grid-cols-2 gap-gutter-sm' },
+                        e('button', {
+                          type: 'button',
+                          onClick: toggleEdgeDashed,
+                          className: 'py-1.5 px-gutter-sm rounded-sm border font-body text-label-sm flex items-center justify-center gap-1 ' +
+                            (selectedEdge.style?.strokeDasharray
+                              ? 'bg-light-primary text-light-on-primary border-light-primary'
+                              : 'bg-light-surface-container-low text-light-on-surface border-border-subtle hover:border-light-primary')
+                        },
+                          e('span', { className: 'material-symbols-outlined text-[15px]' }, 'more_horiz'),
+                          '점선 (Dashed)'
+                        ),
+                        e('button', {
+                          type: 'button',
+                          onClick: toggleEdgeAnimated,
+                          className: 'py-1.5 px-gutter-sm rounded-sm border font-body text-label-sm flex items-center justify-center gap-1 ' +
+                            (selectedEdge.animated
+                              ? 'bg-light-primary text-light-on-primary border-light-primary'
+                              : 'bg-light-surface-container-low text-light-on-surface border-border-subtle hover:border-light-primary')
+                        },
+                          e('span', { className: 'material-symbols-outlined text-[15px]' }, 'bolt'),
+                          '흐름 애니메이션'
+                        )
+                      )
+                    ),
+
+                    e('section', { className: 'flex flex-col gap-gutter-sm pt-gutter-md border-t border-border-subtle' },
+                      e('h3', { className: 'font-body text-label-lg text-light-on-surface' }, '화살표 경로'),
+                      e('div', { className: 'grid grid-cols-3 gap-1 bg-light-surface-container-low p-1 rounded-sm border border-border-subtle' },
+                        [
+                          { id: 'smoothstep', label: '직교' },
+                          { id: 'straight', label: '직선' },
+                          { id: 'default', label: '곡선' }
+                        ].map(opt => e('button', {
+                          key: opt.id,
+                          type: 'button',
+                          onClick: () => updateSelectedEdgeType(opt.id),
+                          className: 'py-1 rounded-xs font-body text-label-sm ' +
+                            ((selectedEdge.type || 'smoothstep') === opt.id ? 'bg-light-primary text-light-on-primary' : 'text-light-on-surface-variant hover:text-light-on-surface')
+                        }, opt.label))
+                      )
+                    ),
+
+                    e('section', { className: 'flex flex-col gap-gutter-sm pt-gutter-md border-t border-border-subtle' },
+                      e('h3', { className: 'font-body text-label-lg text-light-on-surface' }, '화살표 색상'),
+                      e('div', { className: 'grid grid-cols-3 gap-gutter-sm' },
+                        [
+                          { name: '차콜', hex: '#2C3531' },
+                          ...Object.values(SWATCHES)
+                        ].slice(0, 6).map(sw => {
+                          const active = (selectedEdge.style?.stroke || '#2C3531').toLowerCase() === sw.hex.toLowerCase();
+                          return e('button', {
+                            key: sw.hex,
+                            type: 'button',
+                            onClick: () => updateEdgeColor(sw.hex),
+                            className: 'flex items-center gap-1.5 p-1.5 rounded-sm border ' +
+                              (active ? 'border-light-primary bg-light-tertiary-container/40' : 'border-border-subtle bg-light-surface-container-low hover:border-light-primary')
+                          },
+                            e('span', { className: 'w-4 h-4 rounded-xs shrink-0', style: { backgroundColor: sw.hex } }),
+                            e('span', { className: 'font-body text-label-sm text-light-on-surface truncate' }, sw.name)
+                          );
+                        })
+                      )
+                    ),
+
+                    e('div', { className: 'mt-auto pt-gutter-md border-t border-border-subtle flex flex-col gap-gutter-sm' },
+                      e('button', {
+                        type: 'button',
+                        onClick: deleteSelectedEdge,
+                        className: 'w-full py-1.5 px-gutter-sm rounded-sm bg-theme-crimson/10 hover:bg-theme-crimson/15 border border-theme-crimson/35 text-theme-crimson font-body text-label-sm font-medium flex items-center justify-center gap-1'
+                      }, e('span', { className: 'material-symbols-outlined text-[15px]' }, 'delete'), '화살표 삭제'),
+                      e('button', {
+                        type: 'button',
+                        onClick: () => setSelectedEdgeId(null),
+                        className: 'w-full py-1.5 px-gutter-sm rounded-sm bg-light-surface-container-low border border-border-subtle hover:border-light-primary font-body text-label-sm text-light-on-surface'
+                      }, '노드 편집으로 돌아가기')
+                    )
+                  )
+                : e('div', { className: 'flex-1 overflow-y-auto p-panel-pad flex flex-col gap-gutter-lg' },
+                e('section', { className: 'flex flex-col gap-gutter-sm' },
+                  e('h3', { className: 'font-body text-label-lg text-light-on-surface' }, '노드 텍스트 · 좌표'),
+                  e('input', {
+                    type: 'text',
+                    value: selectedNode?.data?.label || '',
+                    onChange: (ev) => updateSelectedLabel(ev.target.value),
+                    className: 'w-full px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-border-subtle font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0'
+                  }),
+                  e('div', { className: 'grid grid-cols-2 gap-gutter-sm' },
+                    e('div', { className: 'flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-border-subtle font-mono text-mono-sm' },
+                      e('span', { className: 'text-light-on-surface-variant' }, 'X'),
+                      e('span', { className: 'tabular-nums text-light-on-surface' }, Math.round(selectedNode?.position?.x || 0))
+                    ),
+                    e('div', { className: 'flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-border-subtle font-mono text-mono-sm' },
+                      e('span', { className: 'text-light-on-surface-variant' }, 'Y'),
+                      e('span', { className: 'tabular-nums text-light-on-surface' }, Math.round(selectedNode?.position?.y || 0))
+                    )
+                  )
+                ),
+
+                e('section', { className: 'flex flex-col gap-gutter-sm pt-gutter-md border-t border-border-subtle' },
+                  e('div', { className: 'flex items-center justify-between' },
+                    e('h3', { className: 'font-body text-label-lg text-light-on-surface' }, '블록 색상표 (Color Palette)'),
+                    e('span', { className: 'font-mono text-mono-xs text-light-on-surface-variant' }, (SWATCHES[selectedNode?.data?.color] || SWATCHES.indigo).hex)
+                  ),
+                  e('div', { className: 'grid grid-cols-3 gap-gutter-sm' },
+                    Object.keys(SWATCHES).map(k => {
+                      const sw = SWATCHES[k];
+                      const active = selectedNode?.data?.color === k;
+                      return e('button', {
+                        key: k,
+                        type: 'button',
+                        onClick: () => updateSelectedColor(k),
+                        className: 'flex items-center gap-1.5 p-1.5 rounded-sm border ' +
+                          (active ? 'border-light-primary bg-light-tertiary-container/40' : 'border-border-subtle bg-light-surface-container-low hover:border-light-primary')
+                      },
+                        e('span', { className: 'w-4 h-4 rounded-xs shrink-0', style: { backgroundColor: sw.hex } }),
+                        e('span', { className: 'font-body text-label-sm text-light-on-surface' }, sw.name)
+                      );
+                    })
+                  )
+                ),
+
+                (selectedNode?.data?.kind === 'database' || selectedNode?.data?.kind === 'alert') && e('section', { className: 'flex flex-col gap-gutter-sm pt-gutter-md border-t border-border-subtle' },
+                  e('h3', { className: 'font-body text-label-lg text-light-on-surface' },
+                    selectedNode?.data?.kind === 'database' ? '저장소 환경' : '오류 처리 방식'
+                  ),
+                  e('div', { className: 'grid grid-cols-3 gap-1 bg-light-surface-container-low p-1 rounded-sm border border-border-subtle' },
+                    (selectedNode?.data?.kind === 'database'
+                      ? [
+                          { id: 'ON-PREM', label: '온프레미스' },
+                          { id: 'CLOUD', label: '클라우드' },
+                          { id: 'FILE', label: '로컬 파일' }
+                        ]
+                      : [
+                          { id: 'RETRY', label: '재시도' },
+                          { id: 'FALLBACK', label: '대체경로' },
+                          { id: 'ERR', label: '중단/알림' }
+                        ]
+                    ).map(opt => e('button', {
+                      key: opt.id,
+                      type: 'button',
+                      onClick: () => updateSelectedBadge(opt.id),
+                      className: 'py-1 rounded-xs font-body text-label-sm ' +
+                        ((selectedNode?.data?.badge || '') === opt.id ? 'bg-light-primary text-light-on-primary' : 'text-light-on-surface-variant hover:text-light-on-surface')
+                    }, opt.label))
+                  )
+                ),
+
+                (selectedNode?.data?.kind === 'subflow' || selectedNode?.data?.kind === 'parentflow') && e('section', { className: 'flex flex-col gap-gutter-sm pt-gutter-md border-t border-border-subtle' },
+                  e('h3', { className: 'font-body text-label-lg text-light-on-surface' }, '연결된 순서도'),
+                  e('button', {
+                    type: 'button',
+                    onClick: () => {
+                      const target = selectedNode?.data?.targetFlowId || (selectedNode?.data?.kind === 'parentflow' ? (flows[activeFlowId]?.parentId || 'root') : null);
+                      if (target && flows[target]) switchFlow(target);
+                    },
+                    className: 'w-full py-2 px-gutter-md rounded-sm btn-metallic-secondary font-body text-label-md font-semibold flex items-center justify-center gap-1.5'
+                  },
+                    e('span', { className: 'material-symbols-outlined text-[16px]' }, selectedNode?.data?.kind === 'subflow' ? 'subdirectory_arrow_right' : 'north_west'),
+                    selectedNode?.data?.kind === 'subflow' ? '하위 순서도로 이동' : '상위 순서도로 복귀'
+                  )
+                ),
+
+                e('section', { className: 'flex flex-col gap-gutter-sm pt-gutter-md border-t border-border-subtle' },
+                  e('h3', { className: 'font-body text-label-lg text-light-on-surface' }, '화살표 경로 (Edge)'),
+                  e('div', { className: 'grid grid-cols-3 gap-1 bg-light-surface-container-low p-1 rounded-sm border border-border-subtle' },
+                    [
+                      { id: 'smoothstep', label: '직교' },
+                      { id: 'straight', label: '직선' },
+                      { id: 'default', label: '곡선' }
+                    ].map(opt => e('button', {
+                      key: opt.id,
+                      type: 'button',
+                      onClick: () => switchEdgeStyle(opt.id),
+                      className: 'py-1 rounded-xs font-body text-label-sm ' +
+                        (edgeType === opt.id ? 'bg-light-primary text-light-on-primary' : 'text-light-on-surface-variant hover:text-light-on-surface')
+                    }, opt.label))
+                  )
+                ),
+
+                e('section', { className: 'mt-auto pt-gutter-md border-t border-border-subtle' },
+                  e('button', {
+                    type: 'button',
+                    onClick: deleteSelectedNode,
+                    disabled: !selectedNode,
+                    className: 'w-full py-1.5 px-gutter-sm rounded-sm bg-theme-crimson/10 hover:bg-theme-crimson/15 disabled:opacity-40 border border-theme-crimson/35 text-theme-crimson font-body text-label-sm font-medium flex items-center justify-center gap-1'
+                  }, e('span', { className: 'material-symbols-outlined text-[15px]' }, 'delete'), '블록 삭제')
+                )
+              )
+            )
+          ),
+
+          showJsonModal && e('div', {
+            className: 'fixed inset-0 z-50 bg-theme-charcoal/55 flex items-center justify-center p-6',
+            onClick: (ev) => { if (ev.target === ev.currentTarget) setShowJsonModal(false); }
+          },
+            e('div', { className: 'w-full max-w-2xl bg-light-surface-container-lowest rounded-md border border-border-subtle shadow-2xl flex flex-col overflow-hidden' },
+              e('div', { className: 'px-panel-pad py-gutter-md bg-light-surface-container-low border-b border-border-subtle flex items-center justify-between' },
+                e('div', { className: 'flex items-center gap-gutter-sm' },
+                  e('span', { className: 'material-symbols-outlined text-[18px] text-light-primary' }, 'data_object'),
+                  e('h3', { className: 'font-body text-title-sm font-semibold text-light-on-surface' }, '순서도 JSON 내보내기 · 불러오기')
+                ),
+                e('button', {
+                  type: 'button',
+                  onClick: () => setShowJsonModal(false),
+                  className: 'p-1 rounded-xs text-light-on-surface-variant hover:text-light-on-surface'
+                }, e('span', { className: 'material-symbols-outlined text-[18px]' }, 'close'))
+              ),
+              e('div', { className: 'p-panel-pad flex flex-col gap-gutter-sm' },
+                e('p', { className: 'font-body text-body-xs text-light-on-surface-variant' }, '현재 순서도 데이터를 JSON으로 복사하거나, 편집된 JSON을 붙여넣어 캔버스에 즉시 적용할 수 있습니다.'),
+                e('textarea', {
+                  value: jsonText,
+                  onChange: (ev) => { setJsonText(ev.target.value); if (jsonError) setJsonError(''); },
+                  rows: 14,
+                  spellCheck: false,
+                  className: 'w-full p-gutter-sm rounded-sm bg-light-surface-container-low border border-border-subtle font-mono text-mono-xs text-light-on-surface focus:border-light-primary focus:ring-0 resize-y'
+                }),
+                jsonError && e('div', { className: 'px-gutter-sm py-1.5 rounded-xs bg-theme-crimson/10 border border-theme-crimson/30 font-body text-label-sm text-theme-crimson' }, jsonError)
+              ),
+              e('div', { className: 'px-panel-pad py-gutter-md bg-light-surface-container-low border-t border-border-subtle flex items-center justify-between gap-gutter-sm' },
+                e('button', {
+                  type: 'button',
+                  onClick: copyJsonToClipboard,
+                  className: 'inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-sm bg-light-surface-container-lowest border border-border-subtle hover:border-light-primary font-body text-label-md text-light-on-surface'
+                },
+                  e('span', { className: 'material-symbols-outlined text-[15px]' }, jsonCopied ? 'check' : 'content_copy'),
+                  jsonCopied ? '복사됨' : 'JSON 복사'
+                ),
+                e('div', { className: 'flex items-center gap-gutter-sm' },
+                  e('button', {
+                    type: 'button',
+                    onClick: () => setShowJsonModal(false),
+                    className: 'px-gutter-md py-1.5 rounded-sm bg-light-surface-container-lowest border border-border-subtle hover:border-light-primary font-body text-label-md text-light-on-surface'
+                  }, '닫기'),
+                  e('button', {
+                    type: 'button',
+                    onClick: applyJsonImport,
+                    className: 'px-gutter-md py-1.5 rounded-sm btn-metallic-secondary font-body text-label-md font-semibold'
+                  }, 'JSON 적용')
+                )
+              )
+            )
+          )
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      root.render(e(ReactFlowProvider, null, e(App)));
+    })();
+  </script>
+
+
+</body></html>

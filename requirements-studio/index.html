@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VibeSync</title>
+  <meta name="description" content="업무의 생각을 요구사항으로 정리하고 Markdown 문서로 저장하는 로컬 작성 도구">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%234b433a'/%3E%3Cpath d='M12 10h16v20H12z' fill='%23dfd5c7'/%3E%3Cpath d='M16 16h8m-8 5h8m-8 5h5' stroke='%234b433a' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">▤</span><div>VibeSync<small>생각을 정리하고, 개발의 기준으로.</small></div><span class="version">v0.1.3</span></div>
+    <div class="top-actions"><span id="save-status" role="status">이 브라우저에 자동 저장</span><button id="export" class="primary">Markdown 다운로드 <span aria-hidden="true">↗</span></button></div>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar" aria-label="문서 탐색">
+      <div class="eyebrow">YOUR WORKSPACE</div>
+      <h1>좋은 개발은<br>명확한 요구에서.</h1>
+      <button id="overview-nav" class="nav-item active">01 <span>프로젝트 개요</span></button>
+      <div class="section-label"><span>02 요구사항</span><span id="count" class="badge">0</span></div>
+      <div id="requirement-list" class="requirement-list"></div>
+      <button id="add" class="add-button">＋ 요구사항 추가</button>
+      <div class="sidebar-bottom"><p>입력 내용은 이 기기의 브라우저에 저장됩니다. 다른 PC로 옮길 때는 작성본을 백업하세요.</p><div class="backup-actions"><button id="backup">작성본 백업</button><button id="restore">불러오기</button></div><input id="restore-file" type="file" accept=".json,application/json" hidden></div>
+    </aside>
+    <section class="editor" aria-label="요구사항 작성">
+      <div class="editor-heading"><div><div id="editor-kicker" class="eyebrow">01 / PROJECT BRIEF</div><h2 id="editor-title">어떤 프로젝트인가요?</h2><p id="editor-description">만들려는 것과 해결할 문제부터 적어보세요.</p></div><button id="preview-toggle" class="mobile-preview">문서 미리보기</button></div>
+      <div id="overview-panel">
+        <div class="callout"><span aria-hidden="true">✦</span><div><strong>처음부터 완벽할 필요는 없어요.</strong><p>모르는 내용은 비워두세요. 문서에 ‘미정’으로 남겨 함께 검토할 수 있습니다.</p></div></div>
+        <p class="hint">문서 생성 날짜: <time id="generation-date"></time> · 미리보기·다운로드 시 현재 날짜 반영</p><form id="project-form" autocomplete="off">
+          <label>프로젝트 이름 <span class="required">필수</span><input name="name" maxlength="200" placeholder="예: 사내 소프트웨어 릴리즈 관리"></label>
+          <div class="field-row"><label>작성자<input name="author" maxlength="100" placeholder="이름 또는 팀"></label><label>문서 버전<input name="version" maxlength="40" placeholder="예: 0.1 초안"></label></div>
+          <label>왜 필요한가요?<span class="hint">현재 어떤 불편이 있고, 무엇을 해결하고 싶나요?</span><textarea name="purpose" rows="4" placeholder="예: 제품별 진행 상황이 여러 엑셀에 흩어져 있어 최신 상태를 확인하기 어렵습니다."></textarea></label>
+          <label>누가 사용하나요?<textarea name="users" rows="2" placeholder="예: SE 담당자, 개발 담당자, 배포 승인자"></textarea></label>
+          <label>이번에 만들 범위<textarea name="scope" rows="3" placeholder="예: 이슈 등록, 제품별 적용 현황, 릴리즈 일정 관리"></textarea></label>
+          <label>이번 범위에서 제외할 것<textarea name="excluded" rows="2" placeholder="예: 장비에 소프트웨어를 자동 설치하는 기능"></textarea></label>
+          <label>환경·제약 조건<textarea name="constraints" rows="2" placeholder="예: 사내 Linux 서버에서 운영, 업무 데이터 외부 전송 금지"></textarea></label>
+          <label>함께 결정할 질문<textarea name="questions" rows="3" placeholder="예: 고객별 열람 범위는 어디까지인가요?"></textarea></label>
+        </form>
+        <div class="next-step"><span>프로젝트의 윤곽이 잡혔다면</span><button id="first-requirement" class="primary">요구사항 작성하기 →</button></div>
+      </div>
+      <div id="requirement-panel" hidden>
+        <div class="requirement-toolbar"><span id="current-id" class="id-tag"></span><button id="delete" class="danger-text">이 요구사항 삭제</button></div>
+        <form id="requirement-form" autocomplete="off">
+          <label>무엇이 필요한가요? <span class="required">필수</span><input name="title" maxlength="240" placeholder="예: 제품별 진행 상태를 따로 저장하고 싶어요"></label>
+          <div class="field-row"><label>대분류<input name="category" list="category-options" maxlength="100" placeholder="예: 서버 기능, UI"><datalist id="category-options"><option value="서버 기능"><option value="UI"><option value="데이터"><option value="보안"><option value="운영"></datalist></label><label>소분류<input name="subcategory" maxlength="100" placeholder="예: 로그인, 대시보드, 이슈 등록"></label></div>
+          <label>개발 상태<select name="progress"><option>미진행</option><option>진행 중</option><option>개발 완료</option><option>보류</option></select><span class="hint">요구사항의 결정 상태와 별도로 직접 지정합니다.</span></label>
+          <div class="field-row"><label>요구 유형<select name="type"><option value="FR">기능</option><option value="BR">업무 규칙</option><option value="DATA">데이터·이관</option><option value="SEC">권한·보안</option><option value="NFR">성능·사용성</option><option value="OPS">운영</option></select></label><label>우선순위<select name="priority"><option>미정</option><option>필수 (Must)</option><option>권장 (Should)</option><option>선택 (Could)</option><option>후속 (Later)</option></select></label></div>
+          <div class="field-row"><label>결정 상태<select name="status"><option>초안</option><option>검토 중</option><option>확정</option><option>보류</option><option>제외</option></select></label><label>판단 담당자<input name="owner" maxlength="100" placeholder="누가 결정하나요?"></label></div>
+          <label>필요한 이유<textarea name="reason" rows="3" placeholder="이 기능이 없으면 어떤 문제가 생기나요?"></textarea></label>
+          <label>사용자와 사용 상황<textarea name="scenario" rows="3" placeholder="예: 담당자가 로그인하고 이슈를 선택한 상태에서 제품 A의 반영 상태를 수정합니다."></textarea></label>
+          <label>입력할 정보<textarea name="inputs" rows="2" placeholder="예: 제품, 변경할 상태, 변경 사유"></textarea></label>
+          <label>기대하는 동작과 결과<textarea name="behavior" rows="4" placeholder="예: 저장하면 제품 A만 변경되고 제품 B는 기존 상태를 유지합니다."></textarea></label>
+          <label>업무 규칙·접근 권한<textarea name="rules" rows="3" placeholder="예: 해당 제품 담당자만 수정할 수 있고 변경 이력을 남깁니다."></textarea></label>
+          <label>예외·실패 시 처리<textarea name="exceptions" rows="3" placeholder="예: 저장에 실패하면 성공 메시지 대신 실패 이유와 재시도 방법을 보여줍니다."></textarea></label>
+          <label>어떻게 확인하면 완료인가요?<span class="hint">확인 항목을 한 줄에 하나씩 적어주세요. 문서에서는 체크리스트가 됩니다.</span><textarea name="acceptance" rows="4" placeholder="제품 A를 변경해도 B의 상태는 유지된다.&#10;새로고침해도 변경한 상태가 유지된다.&#10;권한 없는 사용자의 수정은 거부된다."></textarea></label>
+          <div class="field-row"><label>목표 단계<input name="phase" maxlength="100" placeholder="예: P3 / 첫 사용판"></label><label>관련 자료·요구 ID<input name="reference" maxlength="500" placeholder="예: BR-001, 기존 업무 문서"></label></div>
+          <label>아직 결정하지 못한 것<textarea name="questions" rows="3" placeholder="예: 상태 변경 사유를 필수로 받을까요?"></textarea></label>
+        </form>
+      </div>
+    </section>
+    <aside id="preview-panel" class="preview" aria-label="문서 미리보기">
+      <div class="preview-heading"><div><div class="eyebrow">LIVE DOCUMENT</div><h2>문서 미리보기</h2></div><span class="live-dot">실시간</span></div>
+      <div class="document-name">▤ 요구사항-포멧.md</div>
+      <div id="review-summary" class="review-summary"></div>
+      <div class="preview-tabs" role="group" aria-label="미리보기 형식"><button id="read-view" aria-pressed="true">읽기 보기</button><button id="source-view" aria-pressed="false">Markdown</button></div>
+      <article id="document-preview" class="document"></article><pre id="markdown-preview" class="markdown" hidden></pre>
+      <p class="preview-note">다운로드한 .md 파일을 Codex에 첨부해 함께 검토하세요. 파일이 자동으로 Codex에 전송되지는 않습니다.</p>
+    </aside>
+  </main>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-message"><p id="confirm-message"></p><form method="dialog" class="dialog-actions"><button value="cancel">취소</button><button value="confirm" class="primary">확인</button></form></dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+</body>
+</html>
