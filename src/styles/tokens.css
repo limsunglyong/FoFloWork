@@ -1,0 +1,155 @@
+/*
+ * FoFloWork 디자인 토큰 — Reference/flowcad_react_flow.html 의 tailwind.config 를 Tailwind v4 @theme 로 이전.
+ * 색상 이름은 프로토타입과 동일하게 유지한다 (예: bg-light-primary, text-theme-ice).
+ */
+@theme {
+  --color-theme-charcoal: #2c3531;
+  --color-theme-teal: #116466;
+  --color-theme-sand: #d9b08c;
+  --color-theme-peach: #ffcb9a;
+  --color-theme-ice: #d1e8e2;
+  --color-swatch-crimson: #b91c1c;
+  --color-swatch-indigo: #4338ca;
+  --color-swatch-emerald: #047857;
+  --color-swatch-amber: #b45309;
+  --color-swatch-teal: #0f766e;
+  --color-swatch-slate: #334155;
+  --color-grid-minor: #eae6df;
+  --color-grid-major: #d6d0c6;
+  --color-ruler-surface: #f4f1ea;
+  --color-ruler-ink: #57605c;
+  --color-border-subtle: #e2dfd9;
+  --color-border-strong: #c9c4ba;
+  --color-light-primary: #116466;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #004b4c;
+  --color-light-on-primary-container: #d1e8e2;
+  --color-light-secondary: #78583a;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #ffcb9a;
+  --color-light-on-secondary-container: #2c1601;
+  --color-light-tertiary: #2c3531;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #d1e8e2;
+  --color-light-on-tertiary-container: #151d1a;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+  --color-light-background: #faf8f5;
+  --color-light-on-background: #2c3531;
+  --color-light-surface: #faf8f5;
+  --color-light-surface-dim: #e8e4dc;
+  --color-light-surface-bright: #ffffff;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f5f2ec;
+  --color-light-surface-container: #efece4;
+  --color-light-surface-container-high: #e8e4dc;
+  --color-light-surface-container-highest: #dfdbd2;
+  --color-light-on-surface: #2c3531;
+  --color-light-surface-variant: #d1e8e2;
+  --color-light-on-surface-variant: #404944;
+  --color-light-outline: #6c7575;
+  --color-light-outline-variant: #c9c4ba;
+  --color-light-inverse-surface: #2c3531;
+  --color-light-inverse-on-surface: #d1e8e2;
+  --color-light-inverse-primary: #8cd3d4;
+  --color-dark-primary: #8cd3d4;
+  --color-dark-on-primary: #003738;
+  --color-dark-primary-container: #116466;
+  --color-dark-on-primary-container: #d1e8e2;
+  --color-dark-secondary: #d9b08c;
+  --color-dark-on-secondary: #2c1601;
+  --color-dark-secondary-container: #604327;
+  --color-dark-on-secondary-container: #ffcb9a;
+  --color-dark-tertiary: #ffcb9a;
+  --color-dark-on-tertiary: #482905;
+  --color-dark-tertiary-container: #78522b;
+  --color-dark-on-tertiary-container: #ffdcbe;
+  --color-dark-error: #ffb4ab;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000a;
+  --color-dark-on-error-container: #ffdad6;
+  --color-dark-background: #0d1512;
+  --color-dark-on-background: #d1e8e2;
+  --color-dark-surface: #0d1512;
+  --color-dark-surface-dim: #0d1512;
+  --color-dark-surface-bright: #2c3531;
+  --color-dark-surface-container-lowest: #151d1a;
+  --color-dark-surface-container-low: #1e2723;
+  --color-dark-surface-container: #242e2a;
+  --color-dark-surface-container-high: #2c3531;
+  --color-dark-surface-container-highest: #36413c;
+  --color-dark-on-surface: #d1e8e2;
+  --color-dark-surface-variant: #2c3531;
+  --color-dark-on-surface-variant: #a8c0ba;
+  --color-dark-outline: #899393;
+  --color-dark-outline-variant: #3a4944;
+  --color-dark-inverse-surface: #d1e8e2;
+  --color-dark-inverse-on-surface: #2c3531;
+  --color-dark-inverse-primary: #116466;
+
+  /* 모서리 */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+
+  /* 간격 */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-panel-pad: 12px;
+  --spacing-toolbar-h: 48px;
+
+  /* 글꼴 */
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-headline: 'Plus Jakarta Sans', sans-serif;
+  --font-title: 'IBM Plex Sans KR', sans-serif;
+  --font-body: 'IBM Plex Sans KR', sans-serif;
+  --font-label: 'IBM Plex Sans KR', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* 글자 크기 */
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 44px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+  --text-headline-lg: 20px;
+  --text-headline-lg--line-height: 28px;
+  --text-headline-lg--letter-spacing: -0.2px;
+  --text-headline-lg--font-weight: 600;
+  --text-headline-sm: 15px;
+  --text-headline-sm--line-height: 20px;
+  --text-headline-sm--letter-spacing: -0.1px;
+  --text-headline-sm--font-weight: 600;
+  --text-title-md: 14px;
+  --text-title-md--line-height: 20px;
+  --text-title-md--font-weight: 600;
+  --text-body-md: 13px;
+  --text-body-md--line-height: 18px;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 16px;
+  --text-body-sm--font-weight: 400;
+  --text-label-lg: 12px;
+  --text-label-lg--line-height: 16px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 500;
+  --text-mono-sm: 11px;
+  --text-mono-sm--line-height: 14px;
+  --text-mono-sm--font-weight: 500;
+  --text-mono-xs: 10px;
+  --text-mono-xs--line-height: 12px;
+  --text-mono-xs--font-weight: 500;
+
+  /* 전환 */
+  --ease-state-change: ease-out;
+  --ease-panel-enter: cubic-bezier(0.2, 0, 0, 1);
+}
