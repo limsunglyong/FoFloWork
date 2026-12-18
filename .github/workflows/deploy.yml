@@ -1,12 +1,16 @@
-# main 브랜치에 push 하면 lint → 단위 시험 → E2E 시험 → 빌드 → GitHub Pages 배포
-# 최초 1회: 저장소 Settings › Pages › Source 를 "GitHub Actions" 로 설정해야 한다.
+# GitHub Pages 배포 — 사용자가 요청할 때만 실행한다.
+#   방법 1) 버전 태그 push:  git tag v0.0.2 && git push origin v0.0.2
+#   방법 2) GitHub 저장소 Actions 탭 › "Deploy to GitHub Pages" › Run workflow (main 선택)
+# main 에 push 하는 것만으로는 배포되지 않는다 (ci.yml 의 검사만 실행).
+#
+# 최초 1회 설정
+#   - Settings › Pages › Source = "GitHub Actions"
+#   - (방법 1 사용 시) Settings › Environments › github-pages › Deployment branches and tags 에 태그 규칙 "v*" 추가
 name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+    tags: ['v*']
   workflow_dispatch:
 
 permissions:
@@ -15,8 +19,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -43,12 +47,10 @@ jobs:
         run: npm run build
 
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
         with:
           path: dist
 
   deploy:
-    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:

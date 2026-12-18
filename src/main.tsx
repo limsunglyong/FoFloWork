@@ -1,7 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
+import { DEFAULT_THEME, applyTheme } from './styles/themes';
 import './index.css';
+
+applyTheme(DEFAULT_THEME);
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

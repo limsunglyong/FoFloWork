@@ -1,94 +1,81 @@
 /*
- * FoFloWork 디자인 토큰 — Reference/flowcad_react_flow.html 의 tailwind.config 를 Tailwind v4 @theme 로 이전.
- * 색상 이름은 프로토타입과 동일하게 유지한다 (예: bg-light-primary, text-theme-ice).
+ * FoFloWork 디자인 토큰
+ *
+ * 색상 구조 (3단계)
+ *   1) 테마 파일   src/styles/themes/*.css   — 실제 색상 값(--fo-*). 테마마다 1개 파일.
+ *   2) 의미 토큰   이 파일의 @theme inline    — Tailwind 클래스 이름(bg-surface, text-on-surface, bg-primary …)을 --fo-* 에 연결.
+ *   3) 컴포넌트                              — 의미 토큰 클래스만 사용. 색상 값을 직접 쓰지 않는다.
+ *
+ * 테마 전환: <html data-theme="dahlia|classic"> (src/styles/themes.ts 의 applyTheme)
  */
-@theme {
-  --color-theme-charcoal: #2c3531;
-  --color-theme-teal: #116466;
-  --color-theme-sand: #d9b08c;
-  --color-theme-peach: #ffcb9a;
-  --color-theme-ice: #d1e8e2;
-  --color-swatch-crimson: #b91c1c;
-  --color-swatch-indigo: #4338ca;
-  --color-swatch-emerald: #047857;
-  --color-swatch-amber: #b45309;
-  --color-swatch-teal: #0f766e;
-  --color-swatch-slate: #334155;
-  --color-grid-minor: #eae6df;
-  --color-grid-major: #d6d0c6;
-  --color-ruler-surface: #f4f1ea;
-  --color-ruler-ink: #57605c;
-  --color-border-subtle: #e2dfd9;
-  --color-border-strong: #c9c4ba;
-  --color-light-primary: #116466;
-  --color-light-on-primary: #ffffff;
-  --color-light-primary-container: #004b4c;
-  --color-light-on-primary-container: #d1e8e2;
-  --color-light-secondary: #78583a;
-  --color-light-on-secondary: #ffffff;
-  --color-light-secondary-container: #ffcb9a;
-  --color-light-on-secondary-container: #2c1601;
-  --color-light-tertiary: #2c3531;
-  --color-light-on-tertiary: #ffffff;
-  --color-light-tertiary-container: #d1e8e2;
-  --color-light-on-tertiary-container: #151d1a;
-  --color-light-error: #ba1a1a;
-  --color-light-on-error: #ffffff;
-  --color-light-error-container: #ffdad6;
-  --color-light-on-error-container: #93000a;
-  --color-light-background: #faf8f5;
-  --color-light-on-background: #2c3531;
-  --color-light-surface: #faf8f5;
-  --color-light-surface-dim: #e8e4dc;
-  --color-light-surface-bright: #ffffff;
-  --color-light-surface-container-lowest: #ffffff;
-  --color-light-surface-container-low: #f5f2ec;
-  --color-light-surface-container: #efece4;
-  --color-light-surface-container-high: #e8e4dc;
-  --color-light-surface-container-highest: #dfdbd2;
-  --color-light-on-surface: #2c3531;
-  --color-light-surface-variant: #d1e8e2;
-  --color-light-on-surface-variant: #404944;
-  --color-light-outline: #6c7575;
-  --color-light-outline-variant: #c9c4ba;
-  --color-light-inverse-surface: #2c3531;
-  --color-light-inverse-on-surface: #d1e8e2;
-  --color-light-inverse-primary: #8cd3d4;
-  --color-dark-primary: #8cd3d4;
-  --color-dark-on-primary: #003738;
-  --color-dark-primary-container: #116466;
-  --color-dark-on-primary-container: #d1e8e2;
-  --color-dark-secondary: #d9b08c;
-  --color-dark-on-secondary: #2c1601;
-  --color-dark-secondary-container: #604327;
-  --color-dark-on-secondary-container: #ffcb9a;
-  --color-dark-tertiary: #ffcb9a;
-  --color-dark-on-tertiary: #482905;
-  --color-dark-tertiary-container: #78522b;
-  --color-dark-on-tertiary-container: #ffdcbe;
-  --color-dark-error: #ffb4ab;
-  --color-dark-on-error: #690005;
-  --color-dark-error-container: #93000a;
-  --color-dark-on-error-container: #ffdad6;
-  --color-dark-background: #0d1512;
-  --color-dark-on-background: #d1e8e2;
-  --color-dark-surface: #0d1512;
-  --color-dark-surface-dim: #0d1512;
-  --color-dark-surface-bright: #2c3531;
-  --color-dark-surface-container-lowest: #151d1a;
-  --color-dark-surface-container-low: #1e2723;
-  --color-dark-surface-container: #242e2a;
-  --color-dark-surface-container-high: #2c3531;
-  --color-dark-surface-container-highest: #36413c;
-  --color-dark-on-surface: #d1e8e2;
-  --color-dark-surface-variant: #2c3531;
-  --color-dark-on-surface-variant: #a8c0ba;
-  --color-dark-outline: #899393;
-  --color-dark-outline-variant: #3a4944;
-  --color-dark-inverse-surface: #d1e8e2;
-  --color-dark-inverse-on-surface: #2c3531;
-  --color-dark-inverse-primary: #116466;
+@theme inline {
+  /* 바탕면 */
+  --color-surface: var(--fo-surface);
+  --color-surface-dim: var(--fo-surface-dim);
+  --color-surface-bright: var(--fo-surface-bright);
+  --color-surface-container-lowest: var(--fo-surface-container-lowest);
+  --color-surface-container-low: var(--fo-surface-container-low);
+  --color-surface-container: var(--fo-surface-container);
+  --color-surface-container-high: var(--fo-surface-container-high);
+  --color-surface-container-highest: var(--fo-surface-container-highest);
+  --color-on-surface: var(--fo-on-surface);
+  --color-on-surface-variant: var(--fo-on-surface-variant);
 
+  /* 주·보조·포인트 색상 */
+  --color-primary: var(--fo-primary);
+  --color-on-primary: var(--fo-on-primary);
+  --color-primary-container: var(--fo-primary-container);
+  --color-on-primary-container: var(--fo-on-primary-container);
+  --color-secondary: var(--fo-secondary);
+  --color-on-secondary: var(--fo-on-secondary);
+  --color-secondary-container: var(--fo-secondary-container);
+  --color-on-secondary-container: var(--fo-on-secondary-container);
+  --color-accent: var(--fo-accent);
+  --color-on-accent: var(--fo-on-accent);
+  --color-accent-container: var(--fo-accent-container);
+  --color-on-accent-container: var(--fo-on-accent-container);
+
+  /* 선 */
+  --color-outline: var(--fo-outline);
+  --color-outline-variant: var(--fo-outline-variant);
+  --color-border-subtle: var(--fo-border-subtle);
+  --color-border-strong: var(--fo-border-strong);
+
+  /* 오류 */
+  --color-error: var(--fo-error);
+  --color-on-error: var(--fo-on-error);
+  --color-error-container: var(--fo-error-container);
+  --color-on-error-container: var(--fo-on-error-container);
+
+  /* 캔버스 */
+  --color-canvas-bg: var(--fo-canvas-bg);
+  --color-canvas-dot: var(--fo-canvas-dot);
+  --color-canvas-line: var(--fo-canvas-line);
+  --color-grid-minor: var(--fo-grid-minor);
+  --color-grid-major: var(--fo-grid-major);
+  --color-ruler-surface: var(--fo-ruler-surface);
+  --color-ruler-ink: var(--fo-ruler-ink);
+
+  /* 상단 바 */
+  --color-topbar-chip: var(--fo-topbar-chip);
+  --color-on-topbar: var(--fo-on-topbar);
+
+  /* 로고 */
+  --color-logo-bg: var(--fo-logo-bg);
+  --color-logo-ring: var(--fo-logo-ring);
+  --color-logo-mark: var(--fo-logo-mark);
+
+  /* 블록 색상표 */
+  --color-swatch-crimson: var(--fo-swatch-crimson);
+  --color-swatch-indigo: var(--fo-swatch-indigo);
+  --color-swatch-emerald: var(--fo-swatch-emerald);
+  --color-swatch-amber: var(--fo-swatch-amber);
+  --color-swatch-teal: var(--fo-swatch-teal);
+  --color-swatch-slate: var(--fo-swatch-slate);
+}
+
+/* 색상 외 토큰 (테마와 무관) */
+@theme {
   /* 모서리 */
   --radius-xs: 4px;
   --radius-sm: 6px;

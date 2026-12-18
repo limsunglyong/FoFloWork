@@ -1,0 +1,28 @@
+# main push · Pull Request 시 빠른 검사만 실행한다 (배포하지 않음).
+# 개발·시험의 기준은 로컬 환경이다. 이 검사는 push 된 코드가 깨지지 않았는지 확인하는 안전망이다.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build

@@ -1,0 +1,91 @@
+/*
+ * 테마: Dahlia (기본)
+ * 팔레트: #F2F1EF · #B1A6A4 · #697184 · #D8CFD0 · #413F3D  (coolors.co/f2f1ef-b1a6a4-697184-d8cfd0-413f3d)
+ * 포인트: 코스탈 블루 — #123B7A(짙은 기본) · #0F52BA(그라데이션) · #2E86AB(헤어라인)  (v0.0.3, A4 R-003)
+ *
+ * 규칙
+ * - 색상 값(hex)은 테마 파일에만 쓴다. 다른 CSS·TSX 파일에는 쓰지 않는다 (tests/unit/themes.test.ts 가 검사).
+ * - 모든 테마는 같은 --fo-* 변수 목록을 가져야 한다. 변수를 추가하면 모든 테마에 추가한다.
+ * - 투명도는 테마에 넣지 않는다. 사용하는 쪽에서 color-mix() 또는 Tailwind 의 /NN 으로 조절한다.
+ */
+:root,
+[data-theme='dahlia'] {
+  /* 바탕면 */
+  --fo-surface: #f2f1ef;
+  --fo-surface-dim: #e4e0de;
+  --fo-surface-bright: #ffffff;
+  --fo-surface-container-lowest: #ffffff;
+  --fo-surface-container-low: #edebe8;
+  --fo-surface-container: #e7e3e1;
+  --fo-surface-container-high: #e0dada;
+  --fo-surface-container-highest: #d8cfd0;
+  --fo-on-surface: #413f3d;
+  --fo-on-surface-variant: #5f5c5a;
+
+  /* 주 색상 — 슬레이트 블루 */
+  --fo-primary: #697184;
+  --fo-on-primary: #ffffff;
+  --fo-primary-container: #dde0e7;
+  --fo-on-primary-container: #2e3340;
+
+  /* 보조 색상 — 토프·모브 */
+  --fo-secondary: #b1a6a4;
+  --fo-on-secondary: #413f3d;
+  --fo-secondary-container: #d8cfd0;
+  --fo-on-secondary-container: #413f3d;
+
+  /* 포인트 색상 — 코스탈 블루 */
+  --fo-accent: #0f52ba;
+  --fo-on-accent: #ffffff;
+  --fo-accent-container: #dce7f7;
+  --fo-on-accent-container: #123b7a;
+
+  /* 선 */
+  --fo-outline: #8a8384;
+  --fo-outline-variant: #d8cfd0;
+  --fo-border-subtle: #d8cfd0;
+  --fo-border-strong: #b1a6a4;
+
+  /* 오류 */
+  --fo-error: #b3261e;
+  --fo-on-error: #ffffff;
+  --fo-error-container: #f9dedc;
+  --fo-on-error-container: #410e0b;
+
+  /* 캔버스 */
+  --fo-canvas-bg: #f2f1ef;
+  --fo-canvas-dot: #b1a6a4;
+  --fo-canvas-line: #697184;
+  --fo-grid-minor: #e7e3e1;
+  --fo-grid-major: #d8cfd0;
+  --fo-ruler-surface: #edebe8;
+  --fo-ruler-ink: #697184;
+
+  /* 상단 바 — 코스탈 그라데이션 (#123B7A 짙은 기본 → #0F52BA), 하단 #2E86AB 헤어라인 */
+  --fo-topbar-from: #123b7a;
+  --fo-topbar-via: #123b7a;
+  --fo-topbar-to: #0f52ba;
+  --fo-topbar-end: #0f52ba;
+  --fo-topbar-glow: #2e86ab;
+  --fo-topbar-flare: #d8cfd0;
+  --fo-topbar-line-a: #2e86ab;
+  --fo-topbar-line-b: #2e86ab;
+  --fo-topbar-chip: #0f52ba;
+  --fo-on-topbar: #f2f1ef;
+
+  /* 로고 (FOCUSTONE) — 포인트 색상 기반 */
+  --fo-logo-bg: #123b7a;
+  --fo-logo-ring: #2e86ab;
+  --fo-logo-mark: #f2f1ef;
+
+  /* 그림자 */
+  --fo-shadow: #413f3d;
+
+  /* 블록 색상표 (순서도 블록 색 — Phase 1에서 사용) */
+  --fo-swatch-crimson: #b91c1c;
+  --fo-swatch-indigo: #4338ca;
+  --fo-swatch-emerald: #047857;
+  --fo-swatch-amber: #b45309;
+  --fo-swatch-teal: #0f766e;
+  --fo-swatch-slate: #697184;
+}

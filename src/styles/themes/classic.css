@@ -1,0 +1,84 @@
+/*
+ * 테마: Classic — 프로토타입(Reference/flowcad_react_flow.html)의 원래 색상
+ * 테마 전환 구조 확인과 비교용. 변수 목록은 dahlia.css 와 반드시 같아야 한다.
+ */
+[data-theme='classic'] {
+  /* 바탕면 */
+  --fo-surface: #faf8f5;
+  --fo-surface-dim: #e8e4dc;
+  --fo-surface-bright: #ffffff;
+  --fo-surface-container-lowest: #ffffff;
+  --fo-surface-container-low: #f5f2ec;
+  --fo-surface-container: #efece4;
+  --fo-surface-container-high: #e8e4dc;
+  --fo-surface-container-highest: #dfdbd2;
+  --fo-on-surface: #2c3531;
+  --fo-on-surface-variant: #404944;
+
+  /* 주 색상 — 틸 */
+  --fo-primary: #116466;
+  --fo-on-primary: #ffffff;
+  --fo-primary-container: #004b4c;
+  --fo-on-primary-container: #d1e8e2;
+
+  /* 보조 색상 — 샌드 */
+  --fo-secondary: #78583a;
+  --fo-on-secondary: #ffffff;
+  --fo-secondary-container: #ffcb9a;
+  --fo-on-secondary-container: #2c1601;
+
+  /* 포인트 색상 */
+  --fo-accent: #116466;
+  --fo-on-accent: #ffffff;
+  --fo-accent-container: #d1e8e2;
+  --fo-on-accent-container: #004b4c;
+
+  /* 선 */
+  --fo-outline: #6c7575;
+  --fo-outline-variant: #c9c4ba;
+  --fo-border-subtle: #e2dfd9;
+  --fo-border-strong: #c9c4ba;
+
+  /* 오류 */
+  --fo-error: #ba1a1a;
+  --fo-on-error: #ffffff;
+  --fo-error-container: #ffdad6;
+  --fo-on-error-container: #93000a;
+
+  /* 캔버스 */
+  --fo-canvas-bg: #f8f4ec;
+  --fo-canvas-dot: #786c5c;
+  --fo-canvas-line: #a09484;
+  --fo-grid-minor: #eae6df;
+  --fo-grid-major: #d6d0c6;
+  --fo-ruler-surface: #f4f1ea;
+  --fo-ruler-ink: #57605c;
+
+  /* 상단 바 — 차콜·틸 그라데이션 */
+  --fo-topbar-from: #1a2320;
+  --fo-topbar-via: #2c3531;
+  --fo-topbar-to: #116466;
+  --fo-topbar-end: #1b4e4f;
+  --fo-topbar-glow: #d1e8e2;
+  --fo-topbar-flare: #ffcb9a;
+  --fo-topbar-line-a: #d1e8e2;
+  --fo-topbar-line-b: #ffcb9a;
+  --fo-topbar-chip: #116466;
+  --fo-on-topbar: #d1e8e2;
+
+  /* 로고 (FOCUSTONE) — 원본 로고 파일 색상 */
+  --fo-logo-bg: #2c2c2e;
+  --fo-logo-ring: #d1e8e2;
+  --fo-logo-mark: #d8d8d8;
+
+  /* 그림자 */
+  --fo-shadow: #2c3531;
+
+  /* 블록 색상표 */
+  --fo-swatch-crimson: #b91c1c;
+  --fo-swatch-indigo: #4338ca;
+  --fo-swatch-emerald: #047857;
+  --fo-swatch-amber: #b45309;
+  --fo-swatch-teal: #0f766e;
+  --fo-swatch-slate: #334155;
+}
